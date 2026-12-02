@@ -515,7 +515,6 @@ body.guide-open .toasts{bottom:200px}
   body.guide-open .toasts{bottom:270px}
   .phone{width:100%;max-width:382px;height:720px}
 }
-
 </style>
 <style>
 /* Ajustes propios del demo de Compras sobre app.css. */
@@ -711,7 +710,6 @@ body.guide-open .toasts{bottom:200px}
   .draft-row{flex-direction:column;gap:8px}
   .perm-table{min-width:760px}
 }
-
 </style>
 </head>
 <body>
@@ -728,7 +726,7 @@ body.guide-open .toasts{bottom:200px}
     <button class="guide-toggle" id="guideToggle" title="Mostrar u ocultar el guion">Guion</button>
     <div class="guide-body">
       <div class="guide-head">
-        <span class="guide-step" id="guideStep">Paso 1 de 26</span>
+        <span class="guide-step" id="guideStep">Paso 1 de 28</span>
         <span class="guide-title" id="guideTitle"></span>
         <button class="guide-close" id="guideExit" title="Ocultar el guion">Ocultar</button>
       </div>
@@ -781,8 +779,8 @@ window.DATA = {
     Cocina: { cycle: 7, z: 1.65 },
     Accesorios: { cycle: 14, z: 1.65 }
   },
-  pricePolicy: { margin: 0.25, commission: 0.05, discount: 0.03, tax: 0, step: 0.01, status: 'Ilustrativa · POR CONFIRMAR', version: 'demo-20261127' },
-  localPolicy: { exchangeFactor: 0.8, financialRate: 0.02, agentPerUnit: 3, transportPerUnit: 0.2, status: 'Histórica ilustrativa · POR CONFIRMAR', version: 'demo-20261127' },
+  pricePolicy: { margin: 0.25, commission: 0.05, discount: 0.03, tax: 0, step: 0.01, status: 'Ilustrativa · POR CONFIRMAR', version: 'demo-20261202' },
+  localPolicy: { exchangeFactor: 0.8, financialRate: 0.02, agentPerUnit: 3, transportPerUnit: 0.2, status: 'Histórica ilustrativa · POR CONFIRMAR', version: 'demo-20261202' },
   costExample: {
     title: 'Ejemplo de Claude · 20 ventiladores y 30 lavadoras', currency: 'USD',
     products: [
@@ -895,7 +893,7 @@ window.DATA = {
       salePrice: 6900, stock: 5, unitsSold: 210, daysVisible: 80, availableDays: 80, stockOutDays: 10,
       cv: 0.30, reorderLot: 5, lot: 5, max: 150, perishable: false, critical: true,
       state: 'ajustada',
-      adjustment: { from: 50, to: 60, motive: 'Campaña de fin de año: se adelanta demanda', by: 'Producto · campaña', at: '2026-11-26', requiresApproval: true },
+      adjustment: { from: 40, to: 60, motive: 'Campaña de fin de año: se adelanta demanda', by: 'Producto · campaña', at: '2026-11-26', requiresApproval: true },
       photo: { run: 'RUN-2026-11-26-0615', at: '2026-11-26 06:15', by: 'Sistema' },
       history: [{ run: 'RUN-2026-11-19-0600', at: '2026-11-19 06:00', qty: 40, state: 'Reemplazada' }]
     },
@@ -1023,12 +1021,18 @@ window.DATA = {
     {
       id: 'SOL-2026-0012', type: 'reposicion', sku: 'BAT-20K', qty: 100, capital: 210800,
       at: '2026-11-24', state: 'Enviada', to: 'Dirección', requestedBy: 'Yamila · Compras',
-      note: 'Supera el umbral de 150 000 CUP: espera aprobación de Dirección. Mientras tanto no suma tránsito externo.'
+      note: 'Supera el umbral de 150 000 CUP: espera aprobación de Dirección. Mientras no esté aprobada no suma al en camino.'
     },
     {
       id: 'SOL-2026-0013', type: 'nuevo', sku: null, name: 'Aro de luz 26 cm', qty: 30, capital: 0,
       at: '2026-11-25', state: 'En cotización', to: 'Importadora AsiaCuba', requestedBy: 'Yamila · Compras',
       note: 'Producto nuevo sin costo ni historial: se pide cotización antes de crear orden.'
+    },
+    {
+      id: 'SOL-2026-0014', type: 'reposicion', sku: 'CAF-12', qty: 75, capital: 397500,
+      at: '2026-11-20', state: 'Aprobada', approvedAt: '2026-11-24', approvedBy: 'Dirección',
+      expectedAt: '2026-12-10', to: 'Distribuidora El Progreso', requestedBy: 'Yamila · Compras',
+      note: 'Aprobada y todavía sin orden: entra al cálculo como en camino «en proceso» con llegada estimada el 10 de diciembre. Son 75 unidades contra un máximo de 60, así que la cafetera se marca con exceso proyectado y la sugerencia queda en cero.'
     }
   ],
 
@@ -1084,7 +1088,7 @@ window.DATA = {
     },
     {
       id: 'OC-2026-0043', supplierId: 'PRV-001', state: 'solicitada', currency: 'CUP', rate: 1,
-      createdAt: '2026-11-11', sentAt: null, confirmedAt: null, shippedAt: null, expectedAt: '2026-11-22',
+      createdAt: '2026-11-11', sentAt: null, confirmedAt: null, shippedAt: null, expectedAt: '2027-01-25',
       requestedBy: 'Yamila · Compras', approvedBy: null, approvedAt: null,
       lines: [
         { sku: 'VEN-16', qty: 40, unitCost: 4300, received: 0, rejected: 0 },
@@ -1095,7 +1099,8 @@ window.DATA = {
       docs: null,
       cost: null,
       events: [
-        { at: '2026-11-11', label: 'Solicitada', text: 'Total 229 000 CUP. Supera el umbral de 150 000 CUP: queda pendiente de aprobación de Dirección. No cuenta como tránsito hasta aprobarse.', actor: 'Yamila · Compras' }
+        { at: '2026-11-11', label: 'Solicitada', text: 'Total 229 000 CUP. Supera el umbral de 150 000 CUP: queda pendiente de aprobación de Dirección. Aunque no esté aprobada, ya cuenta como en camino «en proceso»: la sugerencia descuenta esas unidades y no se vuelve a proponer la misma compra.', actor: 'Yamila · Compras' },
+        { at: '2026-11-12', label: 'Contenedor reservado', text: 'Se reserva capacidad en CNT-2026-0009. Llegada estimada del consolidado: 25 de enero de 2027, y esa fecha manda como ETA de la orden.', actor: 'Compras' }
       ]
     },
     {
@@ -1201,7 +1206,7 @@ window.DATA = {
         { key: 'listo', label: 'Listo para embarque', at: '2026-10-22' },
         { key: 'transito', label: 'En tránsito', at: '2026-10-25' },
         { key: 'puerto', label: 'En puerto', at: null },
-        { key: 'aduana', label: 'En aduana', at: null },
+        { key: 'extraer', label: 'Listo para extraer', at: null },
         { key: 'almacen', label: 'En almacén', at: null }
       ],
       events: [
@@ -1222,7 +1227,7 @@ window.DATA = {
         { key: 'listo', label: 'Listo para embarque', at: null },
         { key: 'transito', label: 'En tránsito', at: null },
         { key: 'puerto', label: 'En puerto', at: null },
-        { key: 'aduana', label: 'En aduana', at: null },
+        { key: 'extraer', label: 'Listo para extraer', at: null },
         { key: 'almacen', label: 'En almacén', at: null }
       ],
       events: [
@@ -1242,7 +1247,7 @@ window.DATA = {
         { key: 'listo', label: 'Listo para embarque', at: null },
         { key: 'transito', label: 'En tránsito', at: null },
         { key: 'puerto', label: 'En puerto', at: null },
-        { key: 'aduana', label: 'En aduana', at: null },
+        { key: 'extraer', label: 'Listo para extraer', at: null },
         { key: 'almacen', label: 'En almacén', at: null }
       ],
       events: [
@@ -1298,6 +1303,22 @@ window.DATA = {
       docs: null, evidence: false,
       note: 'Entrega propuesta por el proveedor para las 20 licuadoras pendientes. Lleva 2 días de atraso.',
       events: [{ at: '2026-11-24', label: 'Recepción propuesta', text: 'El proveedor anuncia las 20 licuadoras pendientes.', actor: 'Yamila · Compras' }]
+    }
+  ];
+
+  /* Mercancía retenida (PC-06): marcador sobre una línea de la orden, NO un hito
+     ni un estado del contenedor. Mientras quede una retención abierta la orden no
+     se cierra y lo retenido no es stock vendible, pero sí existe y tiene valor. */
+  D.retentions = [
+    {
+      id: 'RET-2026-0001', orderId: 'OC-2026-0041', containerId: 'CNT-2026-0007', supplierId: 'PRV-003',
+      sku: 'BAT-20K', qty: 80, reason: 'certificado', state: 'retenida',
+      detail: 'La aduana exige el certificado de litio (UN38.3) y la ficha de seguridad por batería de 20 000 mAh. Sin el documento no se extrae ese lote.',
+      startAt: '2026-11-20', etaAt: '2026-12-18', expense: 180, currency: 'USD',
+      expenseNote: 'Depósito portuario del lote inmovilizado + revisión documental.',
+      docs: 'Requerimiento SUN-A-1187', events: [
+        { at: '2026-11-20', label: 'Retención registrada', text: '80 de 200 baterías quedan retenidas por certificado pendiente. El resto del contenedor sigue su ruta.', actor: 'Operador logístico · simulación' }
+      ]
     }
   ];
 
@@ -1363,7 +1384,7 @@ window.DATA = {
     plannedAt: D.TODAY, shippedAt: null, etaAt: '2026-12-05', receivedAt: null, capacity: { volume: 28, weight: 22000 },
     expenses: Object.assign({}, D.costExample.expenses), expenseBases: Object.assign({}, D.costExample.expenseBases),
     tariffRates: { 'OC-2026-0090:0': 15, 'OC-2026-0090:1': 10 }, note: D.costExample.note,
-    milestones: ['produccion', 'listo', 'transito', 'puerto', 'aduana', 'almacen'].map(function (k) { return { key: k, label: { produccion: 'En producción (si aplica)', listo: 'Listo para embarque', transito: 'En tránsito', puerto: 'En puerto', aduana: 'En aduana', almacen: 'En almacén' }[k], at: null, notApplicable: k === 'produccion' }; }),
+    milestones: ['produccion', 'listo', 'transito', 'puerto', 'extraer', 'almacen'].map(function (k) { return { key: k, label: { produccion: 'En producción (si aplica)', listo: 'Listo para embarque', transito: 'En tránsito', puerto: 'En puerto', extraer: 'Listo para extraer', almacen: 'En almacén' }[k], at: null, notApplicable: k === 'produccion' }; }),
     events: [{ at: D.TODAY, label: 'Gastos estimados del ejemplo', text: 'Flete 1400 por volumen; seguro17 por FOB; arancel15%/10% por CIF; puerto y transporte700 por volumen.', actor: 'Compras · simulación' }] });
 
   /* Configuración y roles (DDF §3 y §7). */
@@ -1422,7 +1443,6 @@ window.DATA = {
     { id: 'admin', name: 'Administrador', person: 'TI', desc: 'Configura umbrales, roles e integraciones.', perms: ['config.editar', 'rol.gestionar', 'integracion.gestionar', 'proveedor.editar', 'reporte.ver'] }
   ];
 })();
-
 </script>
 <script>
 /* Núcleo del demo de Compras: router, shell, helpers, guion. */
@@ -1802,22 +1822,24 @@ window.DATA = {
   const STEPS = App.steps = [
     { route: '#/resumen', title: 'Tu tablero de compras', note: 'Seis cifras y una corrida fechada. Las fuentes tienen hora de corte y la foto es inmutable: si un dato llega tarde, se ve en la próxima corrida, no se mezcla.' },
     { route: '#/sugerencias', title: 'La bandeja propone, no compra', note: 'Ordena por prioridad y dinero. Toda cifra se puede abrir: los 13 pasos, las banderas y la confianza quedan visibles antes de decidir.' },
-    { route: '#/sugerencias?sku=LAM-LED', title: 'Trece pasos, una cantidad', note: 'Lámpara LED: 45 días sin stock y cobertura de 2 días. Sugiere 72 (lote 12) y la prioridad es crítica porque la cobertura no alcanza el lead total de 14 días.' },
-    { route: '#/sugerencias?sku=PLAN-1', title: 'La proyección negativa no se ignora', note: 'Plancha: stock cero y 50 unidades en una orden con anticipo vencido. Con backorder apagado la proyección se lleva a cero y la compra cubre el faltante; el detalle deja la decisión D-24 a la vista.' },
-    { route: '#/sugerencias?sku=LIC-1', title: 'Solicitar no es tener', note: 'Licuadora: 20 unidades vienen en una orden y 20 más se pidieron por transferencia interna. Solo la orden suma tránsito; la transferencia solicitada se muestra pero no descuenta necesidad.' },
+    { route: '#/sugerencias?sku=LAM-LED', title: 'Trece pasos, una cantidad', note: 'Lámpara LED: 45 días sin stock y cobertura de 2 días. Descuenta las 60 unidades que ya vienen en la orden por aprobar y sugiere 48 (lote 12); la prioridad es crítica porque la cobertura no alcanza el lead total de 14 días.' },
+    { route: '#/sugerencias?sku=PLAN-1', title: 'La proyección negativa no se ignora', note: 'Plancha: stock cero y 50 unidades en una orden con anticipo vencido cuya ETA (5 nov) ya pasó, así que entran en el primer día de la proyección. Con backorder apagado la proyección se lleva a cero y la compra cubre el faltante; el detalle deja la decisión D-24 a la vista.' },
+    { route: '#/sugerencias?sku=LIC-1', title: 'Solicitar no es tener', note: 'Licuadora: 20 unidades vienen en una orden y 20 más se pidieron por transferencia interna. Solo la orden cuenta como en camino; la transferencia solicitada se muestra pero no suma. Con esas 20 en ruta la sugerencia queda en cero: cubierto.' },
     { route: '#/sugerencias?sku=NEW-SOP', title: 'Confianza baja: primero cotizar', note: 'Producto nuevo: sin costo, sin historia y con lead de referencia. La cantidad es orientativa; la confianza es baja y la acción correcta es pedir cotización, no ordenar.' },
-    { route: '#/sugerencias?ajustar=VEN-16', title: 'El ajuste no borra el cálculo', note: 'Ventilador de pedestal: el cálculo pide 50 y campaña pide 60. El ajuste queda encima, con motivo y autor; como supera el límite del 10%, requiere aprobación de Dirección.' },
+    { route: '#/sugerencias?sku=CAF-12', title: 'Exceso proyectado: cero con evidencia', note: 'Cafetera: la solicitud SOL-2026-0014 (75 unidades, aprobada y sin orden) llega el 10 dic y el tope del SKU es 60. La proyección día por día lo ve antes que el comprador: bandera «exceso proyectado» y cantidad cero.' },
+    { route: '#/sugerencias?ajustar=VEN-16', title: 'El ajuste no borra el cálculo', note: 'Ventilador de pedestal: el cálculo pide 40 —ya restó las 40 unidades en camino de la orden por aprobar— y campaña pide 60. El ajuste queda encima, con motivo y autor; como supera el límite del 10%, requiere aprobación de Dirección.' },
     { route: '#/sugerencias?sku=VEN-16', title: 'La capa visible del ajuste', note: 'La línea muestra el cálculo y el ajuste por separado. La corrida siguiente puede marcar el ajuste como viejo, pero nunca lo borra en silencio.' },
-    { route: '#/sugerencias?sku=BAT-20K', title: 'Lo que ya está en solicitud', note: 'Batería: 100 unidades y 210 800 CUP en solicitud, sobre el umbral de aprobación. La corrida no la vuelve a sugerir; la necesidad sigue visible en el detalle.' },
-    { route: '#/sugerencias?tab=solicitudes', title: 'Solicitudes abiertas', note: 'Reposición y producto nuevo. Una solicitud no crea tránsito ni compromiso: reserva la necesidad mientras se consigue precio o aprobación.' },
-    { route: '#/sugerencias?tab=capital', title: 'Dinero quieto en el almacén', note: 'Capital inmovilizado: 312 mil CUP en radios con cobertura de casi 3 000 días. La sugerencia de ese SKU es cero; el problema es exposición, no reposición.' },
+    { route: '#/sugerencias?sku=BAT-20K', title: 'Lo que ya está en solicitud', note: 'Batería: 100 unidades y 210 800 CUP en solicitud, sobre el umbral de aprobación. En camino suma 200: 120 confirmadas que llegan el 5 dic y 80 retenidas el 18 dic con ETA incierta. La corrida no la vuelve a sugerir; la necesidad sigue visible en el detalle.' },
+    { route: '#/sugerencias?tab=solicitudes', title: 'Solicitudes abiertas', note: 'Reposición y producto nuevo. Una solicitud en cotización o enviada no suma: solo reserva la necesidad mientras se consigue precio o aprobación. Al aprobarse ya cuenta como «en proceso» en la sugerencia, aunque todavía no exista orden.' },
+    { route: '#/sugerencias?tab=capital', title: 'Dinero quieto en el almacén', note: 'Capital inmovilizado: 312 mil CUP en 65 radios sin venta desde el 14 ago (104 días). La cobertura desborda el tope de 999 días: la sugerencia es cero y el problema es exposición, no reposición.' },
     { route: '#/sugerencias?tab=oferta', title: 'Costo puesto en almacén', note: 'Freidoras: compara factura y gastos de adquisición por separado del financiero del período. No basta el precio de factura: revisa costo puesto, desembolso, plazo, anticipo y riesgo.' },
     { route: '#/sugerencias?run=1', title: 'Una corrida no reescribe decisiones', note: 'La corrida nueva crea otra foto, mueve la anterior al historial como Reemplazada y conserva solicitudes y descartes. El ajuste de campaña queda viejo y la línea vuelve a Calculada.' },
     { route: '#/proveedores', title: 'El plazo que entra al cálculo', note: 'Es cotización más el P75 de las entregas observadas, no la promesa. Con menos de tres muestras no hay percentil y la confianza de la línea baja.' },
     { route: '#/proveedores/PRV-001', title: 'Prometido 7, medido 12', note: 'El Progreso promete 7 días y su P75 es 12: con 2 días de cotización, L = 14. Ese plazo mueve la cobertura, el stock de seguridad y la cantidad.' },
-    { route: '#/ordenes/OC-2026-0043?accion=aprobar', title: 'Aprobación por umbral', note: 'Quien pide no aprueba. Esta orden supera los 150 000 CUP: la autoriza Dirección. Una orden solo solicitada no cuenta como tránsito ni descuenta necesidad.' },
+    { route: '#/ordenes/OC-2026-0043?accion=aprobar', title: 'Aprobación por umbral', note: 'Quien pide no aprueba. Esta orden supera los 150 000 CUP: la autoriza Dirección. Mientras está solo solicitada no es tránsito firme, pero sus 100 unidades ya cuentan como en camino «en proceso» y descuentan necesidad en Lámpara LED y Ventilador de pedestal.' },
     { route: '#/encurso', title: 'Una compra, todos sus eslabones', note: 'La fila sigue la compra de punta a punta: orden, contenedor, recepción, costo y saldo. Cada eslabón tiene dueño y la siguiente acción es una sola.' },
-    { route: '#/contenedores/CNT-2026-0007', title: 'El contenedor reparte, no suma', note: 'Flete, seguro, arancel y agente se reparten entre las líneas por valor. El resultado es el costo puesto provisional con el que se valora el inventario.' },
+    { route: '#/contenedores/CNT-2026-0007', title: 'El contenedor reparte, no suma', note: 'Cada gasto conserva su base: flete y agente por volumen, seguro por valor y arancel por CIF. El resultado es el costo puesto provisional con el que se valora el inventario.' },
+    { route: '#/ordenes/OC-2026-0041', title: 'Retenida no es faltante', note: '80 de 200 baterías quedan retenidas por el certificado de litio. La retención marca la línea, no el hito del contenedor: el embarque sigue su ruta, lo retenido existe y vale pero no se vende, y su gasto se imputa solo a esa línea. El expediente no se cierra hasta liberar, devolver o decomisar.' },
     { route: '#/recepciones/REC-2026-0024', title: 'La entrega empieza como propuesta', note: 'El proveedor anunció las 20 licuadoras pendientes, pero el almacén no ha contado. Una propuesta no es stock: solo una fecha que, si se pasa, alerta.' },
     { route: '#/recepciones/REC-2026-0025', title: 'El conteo deja rastro', note: '40 de 60 licuadoras y 2 extensiones dañadas. La foto y la firma sostienen el conteo; el daño genera devolución y la pendiente sigue abierta.' },
     { route: '#/cuenta/PRV-003', title: 'La factura suma, el anticipo resta', note: 'Saldo de 1 305 USD: factura menos anticipo confirmado. Otros 1 280 USD están en proceso. La factura supera la orden en 25 USD y bloquea el cierre hasta resolverse.' },
@@ -1901,7 +1923,6 @@ window.DATA = {
     App.render();
   });
 })();
-
 </script>
 <script>
 /* Acciones y cálculos del demo de Compras. */
@@ -1984,7 +2005,7 @@ window.DATA = {
       return share / 100;
     }) };
   };
-  App.expenseLabels = { flete: 'Flete', seguro: 'Seguro', arancel: 'Arancel', agente: 'Agente / portuarios / descarga', transporte: 'Transporte terrestre', comision: 'Comisión del intermediario', financiero: 'Financiero · gasto del período (no inventario)' };
+  App.expenseLabels = { flete: 'Flete', seguro: 'Seguro', arancel: 'Arancel', agente: 'Agente / portuarios / descarga', transporte: 'Transporte terrestre', comision: 'Comisión del intermediario', financiero: 'Financiero · gasto del período (no inventario)', retencion: 'Retención · solo la línea afectada' };
   App.expenseDefaults = { flete: 'volume', seguro: 'value', arancel: 'cif', agente: 'volume', transporte: 'weight', comision: 'value', financiero: 'value' };
   App.expenseBaseLabels = { value: 'Valor factura / FOB si aplica', weight: 'Peso', volume: 'Volumen', wm: 'W/M · ejemplo marítimo (1 m³ = 1 000 kg)', cif: 'Valor CIF', tariff: 'Tasa por artículo sobre CIF', manual: 'Asignación directa justificada' };
   App.orderExpenseRows = function (o) {
@@ -2095,6 +2116,7 @@ window.DATA = {
   App.expenseBreakdown = function (rows, keys, currency) {
     if (rows.error) return '<div class="alert alert-danger">' + App.esc(rows.error) + '</div>';
     keys = keys.filter(function (k) { return k !== 'financiero'; });
+    if (rows.some(function (r) { return Number((r.expenseShares || {}).retencion) > 0; })) keys = keys.concat(['retencion']);
     return '<div class="table-wrap"><table class="data"><thead><tr><th>Orden · SKU</th><th class="right">Valor factura / FOB si aplica</th>' + keys.map(function (k) { return (k === 'arancel' ? '<th class="right">CIF</th>' : '') + '<th class="right">' + App.esc(App.expenseLabels[k]) + '</th>'; }).join('') + '<th class="right">Total línea</th><th class="right">Costo unitario</th></tr></thead><tbody>' + rows.map(function (r) {
       const cur = currency || r.order.currency;
       const qty = r.unitDenominator == null ? Number(r.line.qty) : Number(r.unitDenominator);
@@ -2117,8 +2139,11 @@ window.DATA = {
     if (allocation.error) return allocation;
     allocation.rows.forEach(function (r) {
       r.additionalShare = r.share;
-      r.share += r.containerShare;
+      const retentionShare = App.retentionChargeOf(o.id, r.line.sku);
+      r.retentionShare = retentionShare;
+      r.share += r.containerShare + retentionShare;
       App.expenseKeys.forEach(function (k) { r.expenseShares[k] = Number(r.expenseShares[k] || 0) + Number(r.sharedExpenses[k] || 0); });
+      if (retentionShare) r.expenseShares.retencion = retentionShare;
       r.orderedUnit = (r.value + r.share) / Number(r.line.qty);
     });
     return allocation;
@@ -2136,6 +2161,8 @@ window.DATA = {
   App.orderOrderedUnits = (o) => (o.lines || []).reduce((a, l) => a + Number(l.qty), 0);
   App.orderReceivedUnits = (o) => (o.lines || []).reduce((a, l) => a + Number(l.received), 0);
   App.orderRemainingUnits = (o) => (o.lines || []).reduce((a, l) => a + Math.max(0, Number(l.qty) - Number(l.received) - Number(l.rejected || 0)), 0);
+  /* Lo que falta contar: excluye la mercancía retenida, que no es faltante. */
+  App.orderOutstandingUnits = (o) => (o.lines || []).reduce((a, l) => a + App.lineCountable(o, l), 0);
   App.orderProgress = function (o) {
     const total = App.orderOrderedUnits(o);
     if (!total) return 0;
@@ -2144,16 +2171,157 @@ window.DATA = {
   App.expensesTotal = (e) => Object.keys(e || {}).reduce((a, k) => a + Number(e[k] || 0), 0);
   App.moneyFor = (o, n) => App.money(n, o.currency || 'CUP');
 
-  const OPEN_TRANSIT = ['aprobada', 'enviada', 'confirmada', 'transito', 'recibida_parcial'];
-  App.transitFor = function (skuId) {
-    let qty = 0;
+  /* ---------------- mercancía retenida (PC-06) ----------------
+     Marcador sobre una línea (o parte de su cantidad). No es hito del contenedor
+     ni estado de la orden: convive con la ruta logística. */
+  App.retentionLabels = { permiso: 'Permiso pendiente', certificado: 'Certificado faltante', documentacion: 'Documentación incompleta', inspeccion: 'Inspección en curso', pago: 'Pago o tasa pendiente' };
+  App.retentionStateLabels = { retenida: 'Retenida', liberada: 'Liberada', devuelta: 'Devuelta', decomisada: 'Decomisada' };
+  App.retentionsOf = (orderId) => (D.retentions || []).filter(function (x) { return x.orderId === orderId; });
+  App.hasOpenRetention = function (orderId) { return App.retentionsOf(orderId).some(function (x) { return x.state === 'retenida'; }); };
+  App.retainedUnitsOf = function (orderId, skuId) {
+    return App.retentionsOf(orderId).reduce(function (a, x) { return a + (x.sku === skuId && x.state === 'retenida' ? Number(x.qty) : 0); }, 0);
+  };
+  App.retentionChargeOf = function (orderId, skuId) {
+    return App.retentionsOf(orderId).reduce(function (a, x) {
+      return a + (x.sku === skuId && ['retenida', 'liberada'].indexOf(x.state) >= 0 ? Number(x.expense || 0) : 0);
+    }, 0);
+  };
+  App.retentionLossOf = function (orderId) {
+    return App.retentionsOf(orderId).reduce(function (a, x) {
+      return a + (['devuelta', 'decomisada'].indexOf(x.state) >= 0 ? Number(x.expense || 0) : 0);
+    }, 0);
+  };
+  /* Lo pendiente de contar excluye lo retenido: retención nunca es "faltante". */
+  App.lineCountable = function (o, l) {
+    return Math.max(0, Number(l.qty) - Number(l.received) - Number(l.rejected || 0) - App.retainedUnitsOf(o.id, l.sku));
+  };
+  App.nextRetentionId = function () {
+    const max = (D.retentions || []).reduce(function (a, x) {
+      const n = Number(String(x.id).split('-').pop());
+      return isNaN(n) ? a : Math.max(a, n);
+    }, 0);
+    return 'RET-2026-' + String(max + 1).padStart(4, '0');
+  };
+  App.retentionEtaUncertain = function (x) {
+    const c = x.containerId && App.container ? App.container(x.containerId) : null;
+    const o = App.order ? App.order(x.orderId) : null;
+    const eta = (c && c.etaAt) || (o && o.expectedAt) || null;
+    return !eta || String(x.etaAt) > String(eta);
+  };
+  /* Lo retenido existe y vale, pero no es stock vendible. */
+  App.retainedStock = function () {
+    const out = [];
+    (D.retentions || []).forEach(function (x) {
+      if (x.state !== 'retenida') return;
+      const o = App.order(x.orderId);
+      if (!o) return;
+      const l = (o.lines || []).find(function (y) { return y.sku === x.sku; });
+      if (!l) return;
+      const cost = App.orderCostLines(o);
+      const row = cost.rows && cost.rows.find(function (r) { return r.line === l; });
+      const s = App.sku(x.sku) || { sku: x.sku, name: x.sku };
+      const unit = row ? row.orderedUnit : Number(l.unitCost);
+      out.push({ ret: x, order: o, line: l, sku: s, name: s.name, qty: Number(x.qty), unit: unit, value: Number(x.qty) * unit, currency: o.currency });
+    });
+    return out;
+  };
+
+  /* ---------------- lo que ya viene en camino (P-01) ----------------
+     Cantidad pendiente = pedido − recibido confirmado.
+     Confirmado: orden aprobada en adelante. En proceso: orden por aprobar y
+     solicitud aprobada. Borrador no cuenta: aún no es compromiso.
+     Lo retenido es tránsito con riesgo: su ETA es la de resolución, incierta. */
+  const INBOUND_FIRM = ['aprobada', 'enviada', 'confirmada', 'transito', 'recibida_parcial'];
+  const INBOUND_PROCESS = ['solicitada'];
+  const SOLICITUD_APPROVED = ['Aprobada'];
+
+  App.inboundHito = function (o) {
+    const c = o.containerId && App.container ? App.container(o.containerId) : null;
+    if (!c) return App.stateLabel(o.state);
+    const done = (c.milestones || []).filter(function (m) { return !!m.at; });
+    if (!done.length) return 'Carga sin embarcar';
+    const next = (c.milestones || []).find(function (m) { return !m.at; });
+    return done[done.length - 1].label + (next ? ' → ' + next.label : '');
+  };
+  App.inboundEta = function (o) {
+    const c = o.containerId && App.container ? App.container(o.containerId) : null;
+    return (c && c.etaAt) || o.expectedAt || null;
+  };
+  App.inboundFor = function (skuId) {
+    const items = [];
     D.orders.forEach(function (o) {
-      if (OPEN_TRANSIT.indexOf(o.state) < 0) return;
+      const kind = INBOUND_FIRM.indexOf(o.state) >= 0 ? 'confirmada'
+        : INBOUND_PROCESS.indexOf(o.state) >= 0 ? 'proceso' : null;
+      if (!kind) return;
       (o.lines || []).forEach(function (l) {
-        if (l.sku === skuId) qty += Math.max(0, Number(l.qty) - Number(l.received) - Number(l.rejected || 0));
+        if (l.sku !== skuId) return;
+        const pending = Math.max(0, Number(l.qty) - Number(l.received) - Number(l.rejected || 0));
+        if (!pending) return;
+        const eta = App.inboundEta(o);
+        const hito = App.inboundHito(o);
+        const held = Math.min(pending, App.retainedUnitsOf(o.id, l.sku));
+        if (pending - held > 0) items.push({ doc: o.id, kind: kind, qty: pending - held, hito: hito, eta: eta, date: eta, risk: false, uncertain: false });
+        if (held > 0) {
+          const r = App.retentionsOf(o.id).find(function (x) { return x.sku === l.sku && x.state === 'retenida'; });
+          const retEta = (r && r.etaAt) || eta;
+          items.push({
+            doc: o.id, kind: kind, qty: held, hito: 'Retenida · ' + (r ? App.retentionLabels[r.reason] : 'sin motivo'),
+            eta: retEta, date: retEta, risk: true, uncertain: App.retentionEtaUncertain(r || { etaAt: retEta, containerId: o.containerId, orderId: o.id }),
+            note: r ? r.detail : ''
+          });
+        }
       });
     });
-    return qty;
+    (D.solicitudes || []).forEach(function (s) {
+      if (s.sku !== skuId || SOLICITUD_APPROVED.indexOf(s.state) < 0) return;
+      const eta = s.expectedAt || null;
+      items.push({ doc: s.id, kind: 'proceso', qty: Number(s.qty), hito: 'Solicitud aprobada · sin orden', eta: eta, date: eta, risk: false, uncertain: !eta });
+    });
+    const sum = function (pick) { return items.reduce(function (a, x) { return a + (pick(x) ? x.qty : 0); }, 0); };
+    return {
+      items: items, qty: sum(function () { return true; }),
+      firm: sum(function (x) { return x.kind === 'confirmada' && !x.risk; }),
+      process: sum(function (x) { return x.kind === 'proceso'; }),
+      risk: sum(function (x) { return x.risk; }),
+      uncertain: items.some(function (x) { return x.uncertain; }),
+      eta: items.map(function (x) { return x.date; }).filter(Boolean).sort()[0] || null
+    };
+  };
+  App.transitFor = function (skuId) { return App.inboundFor(skuId).qty; };
+
+  /* Proyección día por día: stock + llegadas por fecha − demanda pronosticada.
+     Una ETA vencida se toma como llegada inminente (día 1). */
+  App.inboundDay = function (x) { return x.date ? Math.max(1, App.daysBetween(D.TODAY, x.date)) : null; };
+  App.projectWalk = function (opts) {
+    const vd = Math.max(0, Number(opts.vd) || 0);
+    const max = Number(opts.maxStock);
+    const items = opts.items || [];
+    const horizon = Math.max(1, Math.min(240, Math.round(Number(opts.horizon) || 30)));
+    let pos = Math.max(0, Number(opts.stock) || 0);
+    const rows = [];
+    let breakDay = null, excess = null;
+    for (let d = 1; d <= horizon; d++) {
+      const date = App.addDays(D.TODAY, d);
+      let arrive = 0, arriveRisk = 0, uncertain = false;
+      items.forEach(function (x) {
+        if (App.inboundDay(x) !== d) return;
+        if (x.risk) arriveRisk += x.qty; else arrive += x.qty;
+        if (x.uncertain) uncertain = true;
+      });
+      const arrivals = items.filter(function (x) { return App.inboundDay(x) === d; });
+      const eta = arrivals.map(function (x) { return x.date; }).filter(Boolean).sort()[0] || date;
+      pos -= vd;
+      if (breakDay === null && pos <= 0) breakDay = d;
+      const withFirm = Math.max(0, pos) + arrive;
+      pos = Math.max(0, withFirm + arriveRisk);
+      if (!excess && arrive > 0 && Number.isFinite(max) && withFirm > max) {
+        excess = { day: d, date: date, eta: eta, qty: Math.round(withFirm), over: Math.round(withFirm - max), docs: arrivals.filter(function (x) { return !x.risk; }).map(function (x) { return x.doc; }) };
+      }
+      if (arrivals.length) {
+        rows.push({ day: d, date: date, eta: eta, overdue: eta < date, arrive: arrive, arriveRisk: arriveRisk, uncertain: uncertain, stock: pos, docs: arrivals.map(function (x) { return x.doc; }) });
+      }
+    }
+    return { rows: rows, breakDay: breakDay, excess: excess, horizon: horizon };
   };
 
   App.costEstimate = function (order) {
@@ -3082,7 +3250,6 @@ window.DATA = {
     }
   };
 })();
-
 </script>
 <script>
 /* Sugerencia inteligente de reposición: cálculo, explicación y decisiones.
@@ -3211,7 +3378,8 @@ window.DATA = {
 
     /* 4. s.stock ya es vendible: NO volver a descontar reservas. */
     const stock = nonNegative(s.stock);
-    const ext = App.transitFor(s.sku);
+    const inb = App.inboundFor(s.sku);
+    const ext = inb.qty;
     const tr = App.transferFor(s.sku);
     const backorder = !!D.settings.backorder;
     const pendingOrders = nonNegative(s.pendingOrders);
@@ -3230,6 +3398,15 @@ window.DATA = {
 
     /* 7. ideal */
     const maxStock = s.max == null ? 1000 : nonNegative(s.max);
+    /* Llegadas por fecha: el mismo «en camino» proyectado día por día. */
+    const lastArrival = inb.items.reduce(function (a, x) {
+      const d = App.inboundDay(x);
+      return d ? Math.max(a, d) : a;
+    }, 0);
+    const walk = App.projectWalk({
+      stock: stock, vd: vd, maxStock: maxStock, items: inb.items,
+      horizon: Math.max(Math.ceil(L) + 7, Math.min(240, lastArrival))
+    });
     const idealRaw = vd * (cycle + 7);
     const ideal = Math.min(maxStock, idealRaw);
     const idealCapped = idealRaw > maxStock;
@@ -3253,7 +3430,14 @@ window.DATA = {
     const excessLimitPct = setting('moqExcessLimitPct', 50);
     let capHit = false, excessPostponed = false;
     let zeroReason = policyPending ? 'Política de categoría pendiente' : necesidad === 0
-      ? (projected >= ideal + ss ? 'Cubierto por stock y tránsito' : 'Sin necesidad neta') : '';
+      ? (projected >= ideal + ss ? 'Cubierto por stock y en camino' : 'Sin necesidad neta') : '';
+    /* Exceso proyectado: si lo que ya viene rebasa el máximo al llegar, se sugiere cero. */
+    const excessProject = !!walk.excess && !policyPending;
+    if (excessProject) {
+      Q = 0;
+      zeroReason = 'Exceso proyectado: con lo que ya viene, el ' + App.fmtDate(walk.excess.eta) +
+        ' el stock llegaría a ' + n0(walk.excess.qty) + ' contra un máximo de ' + n0(maxStock) + '. No se compra.';
+    }
     if (Q > maxStock) {
       Q = Math.floor(maxStock / lot) * lot;
       capHit = true;
@@ -3290,11 +3474,20 @@ window.DATA = {
     else priority = 'normal';
 
     const state = s.state || 'calculada';
+    const lock = App.suggestionLock(s);
     const adj = s.adjustment && !s.adjustment.stale ? s.adjustment : null;
 
     /* banderas */
+    const firstFirm = inb.items.reduce(function (a, x) {
+      const d = x.risk ? a : App.inboundDay(x);
+      return d ? Math.min(a, d) : a;
+    }, Infinity);
+    const late = ext > 0 && walk.breakDay != null && firstFirm > walk.breakDay;
     const flags = [];
-    if (ext > 0) flags.push('Tránsito externo ' + n0(ext));
+    if (ext > 0) flags.push('En camino ' + n0(ext) + (inb.firm ? ' · confirmado ' + n0(inb.firm) : '') + (inb.process ? ' · en proceso ' + n0(inb.process) : ''));
+    if (inb.risk > 0) flags.push('En tránsito con riesgo ' + n0(inb.risk) + ' · ETA incierta');
+    if (late) flags.push('Llega tarde: sin stock el ' + App.fmtDate(App.addDays(D.TODAY, walk.breakDay)) +
+      (firstFirm === Infinity ? ' y sin llegada firme proyectada' : ' y la primera llegada firme es el ' + App.fmtDate(App.addDays(D.TODAY, firstFirm))));
     if (tr.sum > 0) flags.push('Transferencia aprobada ' + n0(tr.sum));
     if (tr.req > 0) flags.push('Transferencia solicitada ' + n0(tr.req) + ' · no suma');
     if (projectedRaw < 0 && !backorder) flags.push('Proyección negativa llevada a 0');
@@ -3344,13 +3537,17 @@ window.DATA = {
       },
       {
         n: 4, title: 'Posición proyectada',
-        f: 'stock vendible + tránsito externo + transferencia aprobada − VD × L' + (backorder ? ' − pedidos salientes pendientes' : ''),
+        f: 'stock vendible + en camino (confirmado + en proceso) + transferencia aprobada − VD × L' + (backorder ? ' − pedidos salientes pendientes' : ''),
         c: n0(stock) + ' + ' + n0(ext) + ' + ' + n0(tr.sum) + ' − ' + n2(vd) + ' × ' + n1(L) +
           (backorder ? ' − ' + n0(pendingOrders) : '') + ' = ' + n1(projectedRaw) +
           (projectedRaw < 0 && !backorder ? ' → 0 (piso)' : '') +
           (tr.req > 0 ? ' · transferencia solicitada ' + n0(tr.req) + ' no suma' : ''),
         r: n1(projected),
-        note: 'El stock ya es vendible: no se vuelve a restar reservado. La transferencia solo suma aprobada o enviada. En backorder, pendingOrders son salientes y restan una vez.'
+        note: 'En camino = pedido − recibido confirmado: cuentan las órdenes aprobadas, enviadas, confirmadas, en tránsito y recibidas parciales (confirmado), las órdenes por aprobar y las solicitudes aprobadas (en proceso). Los borradores no cuentan. ' +
+          (inb.risk > 0 ? 'Lo retenido (' + n0(inb.risk) + ' u) se cuenta como tránsito con riesgo: su ETA es la estimada de resolución, no la del contenedor. ' : '') +
+          'Día por día: ' + n0(stock) + ' de arranque, sin stock el ' + (walk.breakDay ? App.fmtDate(App.addDays(D.TODAY, walk.breakDay)) : 'horizonte completo') +
+          (walk.excess ? ' y exceso proyectado de ' + n0(walk.excess.over) + ' al ' + App.fmtDate(walk.excess.eta) : ' y sin exceso al llegar') +
+          '. El stock ya es vendible: no se vuelve a restar reservado. En backorder, pendingOrders son salientes y restan una vez.'
       },
       {
         n: 5, title: 'Variabilidad de la demanda',
@@ -3396,7 +3593,7 @@ window.DATA = {
         f: 'si candidato > máximo: floor(máximo ÷ lote) × lote; exceso = (Q − necesidad) ÷ necesidad × 100',
         c: 'máximo ' + n0(maxStock) + ' · exceso ' + n1(excessPct) + '% · límite D-23 ' + n1(excessLimitPct) + '% → Q ' + n0(Q) + (zeroReason ? ' · ' + zeroReason : ''),
         r: n0(Q) + ' uds',
-        note: 'El recorte mantiene múltiplos y Q ≤ máximo. Se pospone si el múltiplo queda bajo MOQ, no cabe un lote o el exceso causado por MOQ supera el límite; el lote por sí solo no activa D-23.'
+        note: 'El recorte mantiene múltiplos y Q ≤ máximo. Se pospone si el múltiplo queda bajo MOQ, no cabe un lote o el exceso causado por MOQ supera el límite; el lote por sí solo no activa D-23. Si lo que ya viene rebasa el máximo al llegar, la bandera es «exceso proyectado» y la sugerencia queda en cero.'
       },
       {
         n: 11, title: 'Valor sugerido',
@@ -3435,6 +3632,7 @@ window.DATA = {
       minAvailableDays: minAvailableDays, minSellingDays: minSellingDays, historySafetyDays: historySafetyDays, policyPending: policyPending,
       quote: lead.quote, p75: lead.p75, L: L, leadSource: lead.source, sigmaL: lead.sigmaL, leadObserved: lead.observed,
       ext: ext, intSum: tr.sum, intReq: tr.req, pendingOrders: pendingOrders, backorder: backorder,
+      inbound: inb, walk: walk, excessProject: excessProject, late: late,
       projected: projected, projectedRaw: projectedRaw, consumption: consumption,
       cv: cv, sigmaD: sigmaD, z: z, cycle: cycle, ss: ss, ideal: ideal, idealRaw: idealRaw, maxStock: maxStock,
       qRaw: qRaw, necesidad: necesidad, Q: Q, lot: lot, moq: moq, moqApplied: moqApplied, moqPostponed: moqPostponed, capHit: capHit,
@@ -3444,6 +3642,7 @@ window.DATA = {
       conf: { score: score, label: confLabel, inputs: { cost: costOk, history: histOk, lead: leadOk } },
       coverage: coverage, priority: priority,
       state: state, stateLabel: App.sugStateLabel(state),
+      locked: lock.locked, lockKind: lock.kind, lockDoc: lock.doc, lockState: lock.state || null,
       adjustment: adj, discard: s.discard || null, requestId: s.requestId || null, orderId: s.orderId || null,
       isNew: !!s.isNew,
       photo: s.photo || null, history: s.history || [],
@@ -3464,14 +3663,24 @@ window.DATA = {
   };
   App.pendingSuggestions = function () {
     return App.suggestions().filter(function (x) {
-      return (x.state === 'calculada' || x.state === 'ajustada') && x.Q > 0;
+      return !x.locked && (x.state === 'calculada' || x.state === 'ajustada') && x.Q > 0;
     });
   };
   App.pendingCapital = function () {
     return App.pendingSuggestions().reduce(function (a, x) { return a + x.orderValue; }, 0);
   };
+  /* Una sugerencia convertida no se genera de nuevo: sigue bloqueada mientras su documento esté abierto.
+     El borrador bloquea la repetición de la compra pero su cantidad no cuenta como en camino (App.inboundFor). */
+  App.suggestionLock = function (s) {
+    if (s.state === 'descartada') return { locked: true, kind: 'descartada', doc: s.requestId || s.orderId || null };
+    const o = s.orderId ? App.order(s.orderId) : null;
+    if (o && ['cerrada', 'rechazada', 'cancelada'].indexOf(o.state) < 0) return { locked: true, kind: 'orden', doc: o.id, state: App.stateLabel(o.state) };
+    const r = s.requestId ? (D.solicitudes || []).find(function (x) { return x.id === s.requestId; }) : null;
+    if (r && r.state !== 'Cerrada' && r.state !== 'Cancelada') return { locked: true, kind: 'solicitud', doc: r.id, state: r.state };
+    return { locked: false, kind: null, doc: null };
+  };
   App.enSolicitudSkus = function () {
-    return App.suggestions().filter(function (x) { return x.state === 'en_solicitud'; });
+    return App.suggestions().filter(function (x) { return x.locked && x.lockKind !== 'descartada'; });
   };
   App.openSolicitudes = function () {
     return D.solicitudes.filter(function (s) { return s.state !== 'Cerrada' && s.state !== 'Cancelada'; });
@@ -3493,7 +3702,7 @@ window.DATA = {
     const summary = { run: runId, at: at, replaced: 0, kept: 0, decided: [], changed: 0 };
     D.skus.forEach(function (s) {
       const c = App.algo.compute(s);
-      if (s.state === 'en_solicitud' || s.state === 'descartada') { summary.kept++; return; }
+      if (App.suggestionLock(s).locked) { summary.kept++; return; }
       const prevQty = s.adjustment && !s.adjustment.stale ? s.adjustment.to : c.Q;
       if (s.photo && s.photo.run !== runId) {
         s.history = s.history || [];
@@ -3518,13 +3727,13 @@ window.DATA = {
       '<div class="modal-body">' +
       '<div class="grid grid-3" style="margin-bottom:14px">' +
       '<div class="card card-pad"><div class="card-title">Reemplazadas</div><div class="k-value" style="font-size:22px;font-weight:700">' + summary.replaced + '</div><div class="cell-sub">Pasan al historial como Reemplazada</div></div>' +
-      '<div class="card card-pad"><div class="card-title">Conservadas</div><div class="k-value" style="font-size:22px;font-weight:700">' + summary.kept + '</div><div class="cell-sub">En solicitud o descartadas: no se tocan</div></div>' +
+      '<div class="card card-pad"><div class="card-title">Conservadas</div><div class="k-value" style="font-size:22px;font-weight:700">' + summary.kept + '</div><div class="cell-sub">Con solicitud u orden abierta, o descartadas</div></div>' +
       '<div class="card card-pad"><div class="card-title">Cambiaron de cantidad</div><div class="k-value" style="font-size:22px;font-weight:700">' + summary.changed + '</div><div class="cell-sub">Comparadas con la foto anterior</div></div>' +
       '</div>' +
       (summary.decided.length ? '<div class="table-wrap"><table class="data"><thead><tr><th>SKU</th><th>Cambio</th></tr></thead><tbody>' +
         summary.decided.map(function (d) { const p = d.split(': '); return '<tr><td class="mono">' + esc(p[0]) + '</td><td>' + esc(p[1] || '') + '</td></tr>'; }).join('') +
         '</tbody></table></div>' : '<div class="alert alert-info">' + icon('info') + '<div>Los valores no cambiaron: la corrida actualiza la foto y la fecha, no la fórmula. Los precios y la venta se mueven con los datos del día.</div></div>') +
-      '<p class="section-note">Una corrida no sobrescribe decisiones humanas: las líneas en solicitud o descartadas conservan su estado. El historial guarda la foto anterior como Reemplazada.</p>' +
+      '<p class="section-note">Una corrida no sobrescribe decisiones humanas: la línea ya convertida en solicitud u orden abierta, y la descartada, no vuelven a generarse. El historial guarda la foto anterior como Reemplazada.</p>' +
       '</div>' +
       '<div class="modal-foot"><button class="btn btn-primary" onclick="App.closeModal()">Entendido</button></div>', 'lg');
   };
@@ -3595,6 +3804,22 @@ window.DATA = {
         route: '#/sugerencias?tab=sugerencias'
       });
     }
+    const over = App.suggestions().filter(function (x) { return x.excessProject; });
+    if (over.length) {
+      list.push({
+        label: 'Exceso proyectado: no comprar', count: over.length, icon: 'box', severity: 'warn',
+        detail: over.map(function (x) { return x.sku + ' · llegan ' + n0(x.ext) + ' vs máximo ' + n0(x.maxStock); }).join(' · ') + ' · la sugerencia queda en cero.',
+        route: '#/sugerencias'
+      });
+    }
+    const atRisk = App.suggestions().filter(function (x) { return x.inbound && x.inbound.risk > 0; });
+    if (atRisk.length) {
+      list.push({
+        label: 'En camino con ETA incierta', count: atRisk.length, icon: 'truck', severity: 'warn',
+        detail: atRisk.map(function (x) { return x.sku + ' (' + n0(x.inbound.risk) + ' retenidas)'; }).join(' · ') + ' · cuenta como tránsito con riesgo.',
+        route: '#/sugerencias'
+      });
+    }
     return list;
   };
 
@@ -3637,6 +3862,32 @@ window.DATA = {
     }
     if (c.state === 'en_solicitud' && c.orderId) actions.push('<button class="btn btn-outline" onclick="App.closeModal();App.nav(\'#/ordenes/' + c.orderId + '\')">' + icon('package') + 'Ver orden</button>');
     if (c.state === 'en_solicitud' && c.requestId && !c.orderId) actions.push('<button class="btn btn-outline" onclick="App.closeModal();App.openSolicitud(\'' + c.requestId + '\')">' + icon('clipboard') + 'Ver solicitud</button>');
+    /* P-01 · en camino: cantidad, orden, hito actual y ETA, más la proyección día por día. */
+    const walk = c.walk;
+    const inboundCard = '<div class="card card-pad"><div class="card-title">Lo que ya viene en camino</div>' +
+      (c.inbound.items.length
+        ? '<div class="table-wrap" style="border:none;margin-top:8px"><table class="data"><thead><tr><th>Documento</th><th class="right">Cantidad</th><th>Hito actual</th><th>ETA</th></tr></thead><tbody>' +
+          c.inbound.items.map(function (x) {
+            return '<tr><td class="mono">' + esc(x.doc) + '<div class="cell-sub">' + (x.kind === 'proceso' ? 'En proceso · no confirmado' : 'Confirmado') + '</div></td>' +
+              '<td class="right"><b>' + n0(x.qty) + '</b>' + (x.risk ? '<div class="cell-sub">con riesgo</div>' : '') + '</td>' +
+              '<td class="small">' + esc(x.hito) + '</td>' +
+              '<td class="small">' + (x.eta ? App.fmtDate(x.eta) : 'sin fecha') + (x.uncertain ? '<div class="cell-sub">ETA incierta</div>' : '') + '</td></tr>';
+          }).join('') + '</tbody></table></div>'
+        : '<p class="small muted" style="margin-top:8px">Nada en camino: sin orden abierta ni solicitud aprobada para este SKU.</p>') +
+      (c.intSum || c.intReq ? '<div class="kv" style="margin-top:8px"><span>Transferencia interna</span><span>' + (c.intSum ? n0(c.intSum) + ' aprobada suma' : '') + (c.intReq ? (c.intSum ? ' · ' : '') + n0(c.intReq) + ' solicitada no suma' : '') + '</span></div>' : '') +
+      (c.ext > 0 ? '<div class="kv"><span>Total en camino</span><span><b>' + n0(c.ext) + '</b> u · ' +
+        (c.inbound.firm ? 'confirmado ' + n0(c.inbound.firm) : '') + (c.inbound.process ? (c.inbound.firm ? ' · ' : '') + 'en proceso ' + n0(c.inbound.process) : '') +
+        (c.inbound.risk ? (c.inbound.firm || c.inbound.process ? ' · ' : '') + 'con riesgo ' + n0(c.inbound.risk) : '') + '</span></div>' : '') +
+      '<div class="cell-sub" style="margin-top:10px">Día por día: stock ' + n0(c.stock) + ' − ' + n2(c.vd) + '/día' +
+        (walk.breakDay ? ' · se agota el ' + App.fmtDate(App.addDays(D.TODAY, walk.breakDay)) : ' · no se agota en ' + walk.horizon + ' días') + '</div>' +
+      (walk.rows.length ? '<div class="table-wrap" style="border:none;margin-top:6px"><table class="data"><thead><tr><th>Día</th><th class="right">Llegan</th><th class="right">Stock al llegar</th></tr></thead><tbody>' +
+        walk.rows.map(function (r) {
+          return '<tr><td>' + App.fmtDate(r.eta) + '<div class="cell-sub">día ' + r.day + (r.overdue ? ' · atrasada' : '') + ' · ' + esc(r.docs.join(' + ')) + '</div></td>' +
+            '<td class="right">' + n0(r.arrive + r.arriveRisk) + (r.arriveRisk ? '<div class="cell-sub">' + n0(r.arriveRisk) + ' con riesgo</div>' : '') + (r.uncertain ? '<div class="cell-sub">ETA incierta</div>' : '') + '</td>' +
+            '<td class="right"><b>' + n0(r.stock) + '</b>' + (r.stock > c.maxStock ? '<div class="cell-sub">máximo ' + n0(c.maxStock) + '</div>' : '') + '</td></tr>';
+        }).join('') + '</tbody></table></div>' : '') +
+      (c.excessProject ? '<div class="alert alert-warn" style="margin-top:10px">' + icon('alert') + '<div><b>Exceso proyectado.</b> ' + esc(String(c.zeroReason).replace(/^Exceso proyectado:\s*/, '')) + '</div></div>' : '') +
+      '<p class="section-note">Cuentan la cantidad pendiente (pedido menos recibido confirmado), las órdenes por aprobar y las solicitudes aprobadas. Los borradores no. Lo retenido entra como tránsito con riesgo y su ETA es incierta.</p></div>';
     App.modal(
       '<div class="modal-head"><div style="flex:1"><h3>' + esc(c.name) + ' ' + App.sugStateBadge(c.state) + '</h3>' +
       '<p>' + esc(c.sku) + (c.model ? ' · ' + esc(c.model) : '') + ' · ' + esc(c.category) + ' · ' + esc(c.business) + ' · ' + esc(c.warehouse) + '</p></div>' +
@@ -3658,6 +3909,7 @@ window.DATA = {
       '<div class="grid grid-2" style="align-items:start">' +
       '<div class="card card-pad"><div class="card-title">Los 13 pasos del cálculo</div><ol class="steps">' + stepsHtml + '</ol></div>' +
       '<div class="stack">' +
+      inboundCard +
       '<div class="card card-pad"><div class="card-title">Banderas del cálculo</div><div class="flags" style="margin-top:8px">' +
       (c.flags.map(function (f) { return '<span class="flag">' + esc(f) + '</span>'; }).join('') || '<span class="small muted">Sin banderas.</span>') +
       '</div></div>' +
@@ -3682,7 +3934,7 @@ window.DATA = {
   App.openAdjust = function (skuId) {
     const c = App.algo.compute(skuId);
     if (!c) return;
-    if (c.state === 'en_solicitud' || c.state === 'descartada') { App.toast('La línea ya tiene una decisión cerrada.', 'warn'); return; }
+    if (c.locked) { App.toast('La línea ya tiene una decisión cerrada.', 'warn'); return; }
     const current = c.adjustment ? c.adjustment.to : c.Q;
     const pct = c.Q > 0 ? Math.abs(current - c.Q) / c.Q * 100 : 0;
     App.modal(
@@ -3702,7 +3954,7 @@ window.DATA = {
   };
   App.doAdjust = function (skuId) {
     const c = App.algo.compute(skuId);
-    if (!c || c.state === 'en_solicitud' || c.state === 'descartada') { App.toast('La línea ya tiene una decisión cerrada.', 'warn'); return; }
+    if (!c || c.locked) { App.toast('La línea ya tiene una decisión cerrada.', 'warn'); return; }
     const qty = Number(App.val('adj-qty'));
     const cat = App.val('adj-cat');
     const note = String(App.val('adj-note') || '').trim();
@@ -3768,7 +4020,7 @@ window.DATA = {
   App.openCreateOrder = function (skuId, override) {
     const c = App.algo.compute(skuId);
     if (!c) return;
-    if (!override && (c.state === 'en_solicitud' || c.state === 'descartada')) { App.toast('Esta línea ya tiene una decisión cerrada.', 'warn'); return; }
+    if (!override && c.locked) { App.toast('Esta línea ya tiene una decisión cerrada.', 'warn'); return; }
     if (c.adjustment && c.adjustment.requiresApproval && !c.adjustment.approvedAt) { App.openAdjustmentApproval(skuId); return; }
     if (!override && (c.landed === 0 || c.policyPending)) { App.openRequest(skuId); return; }
     if (!override && !c.adjustment && c.Q === 0) { App.toast('La sugerencia es cero: no se crea una compra automática.', 'warn'); return; }
@@ -3817,7 +4069,7 @@ window.DATA = {
   };
   App.doDecision = function (skuId) {
     const c = App.algo.compute(skuId);
-    if (!c || (!App.state.orderOverride && (c.state === 'en_solicitud' || c.state === 'descartada'))) { App.toast('Esta línea ya tiene una decisión cerrada.', 'warn'); return; }
+    if (!c || (!App.state.orderOverride && c.locked)) { App.toast('Esta línea ya tiene una decisión cerrada.', 'warn'); return; }
     if (c.adjustment && c.adjustment.requiresApproval && !c.adjustment.approvedAt) { App.toast('El ajuste requiere aprobación antes de crear la orden.', 'warn'); return; }
     const supId = App.val('oc-supplier');
     const qty = Number(App.val('oc-qty'));
@@ -4036,7 +4288,6 @@ window.DATA = {
     if (q.get('run') && !App.state.autoDone.run) { App.state.autoDone.run = 1; App.generateRun(true); }
   };
 })();
-
 </script>
 <script>
 /* Módulo completo de Compras (DDF v2.5): contenedor, recepción,
@@ -4062,7 +4313,7 @@ window.DATA = {
     planificado: { label: 'Planificado', cls: 'badge-neutral' },
     en_carga: { label: 'En carga', cls: 'badge-info' },
     transito: { label: 'En tránsito', cls: 'badge-primary' },
-    en_aduana: { label: 'En aduana', cls: 'badge-info' },
+    listo_extraer: { label: 'Listo para extraer', cls: 'badge-info' },
     en_almacen: { label: 'En almacén', cls: 'badge-warning' },
     cerrado: { label: 'Cerrado', cls: 'badge-success' }
   };
@@ -4248,20 +4499,20 @@ window.DATA = {
     cost.rows.forEach(function (r) { App.recordReceivedCost(r.line, Number(r.line.received), r.orderedUnit); });
   });
   App.nextContainerState = function (s) {
-    return { planificado: 'en_carga', en_carga: 'transito', transito: 'en_aduana', en_aduana: 'en_almacen', en_almacen: 'cerrado' }[s] || null;
+    return { planificado: 'en_carga', en_carga: 'transito', transito: 'listo_extraer', listo_extraer: 'en_almacen', en_almacen: 'cerrado' }[s] || null;
   };
   App.containerAction = function (c) {
     const next = App.nextContainerState(c.state);
     if (!next) return null;
-    const label = c.state === 'planificado' ? 'Pasar a carga' : c.state === 'en_carga' ? 'Registrar embarque' : c.state === 'transito' ? 'Registrar puerto / aduana' : c.state === 'en_aduana' ? 'Registrar llegada al almacén' : 'Cerrar contenedor';
-    return { label: label, icon: c.state === 'en_aduana' ? 'truck' : 'right', onclick: "App.openContainerAdvance('" + c.id + "')" };
+    const label = c.state === 'planificado' ? 'Pasar a carga' : c.state === 'en_carga' ? 'Registrar embarque' : c.state === 'transito' ? 'Registrar puerto / extracción' : c.state === 'listo_extraer' ? 'Registrar llegada al almacén' : 'Cerrar contenedor';
+    return { label: label, icon: c.state === 'listo_extraer' ? 'truck' : 'right', onclick: "App.openContainerAdvance('" + c.id + "')" };
   };
   App.openContainerAdvance = function (id) {
     const c = App.container(id);
     if (!c || !App.nextContainerState(c.state)) return;
     const action = App.containerAction(c);
     App.modal('<div class="modal-head"><div><h3>' + esc(action.label) + '</h3><p>' + esc(c.id) + ' · operador logístico · simulación</p></div><button class="icon-btn" aria-label="Cerrar" onclick="App.closeModal()">' + App.icon('x') + '</button></div>' +
-      '<div class="modal-body"><p class="section-note">Registra la fecha y la referencia del soporte del hito. La llegada propone una recepción; no crea stock sin conteo. Aquí se simula la referencia, no se carga un archivo real.</p><div class="form-grid"><div class="field"><label for="ca-date">Fecha del hito</label><input class="input" id="ca-date" type="date" value="' + D.TODAY + '" /></div><div class="field"><label for="ca-ref">Documento / referencia *</label><input class="input" id="ca-ref" placeholder="Embarque, aduana o constancia de llegada" /></div></div></div>' +
+      '<div class="modal-body"><p class="section-note">Registra la fecha y la referencia del soporte del hito. La llegada propone una recepción; no crea stock sin conteo. Aquí se simula la referencia, no se carga un archivo real.</p><div class="form-grid"><div class="field"><label for="ca-date">Fecha del hito</label><input class="input" id="ca-date" type="date" value="' + D.TODAY + '" /></div><div class="field"><label for="ca-ref">Documento / referencia *</label><input class="input" id="ca-ref" placeholder="Embarque, constancia de liberación en puerto o de llegada" /></div></div></div>' +
       '<div class="modal-foot"><button class="btn btn-ghost" onclick="App.closeModal()">Cancelar</button><button class="btn btn-primary" onclick="App.advanceContainer(\'' + c.id + '\')">Guardar hito</button></div>', 'lg');
   };
 
@@ -4291,11 +4542,13 @@ window.DATA = {
       if (overdue.length) { App.toast('El anticipo de ' + overdue[0].id + ' está vencido: no avances sin evidencia de embarque.', 'warn'); return; }
     }
     if (c.state === 'en_almacen') {
+      const held = orders.find(function (o) { return App.hasOpenRetention(o.id); });
+      if (held) { App.toast(held.id + ' tiene mercancía retenida sin resolver: libera, devuelve o decomisa antes de cerrar el contenedor.', 'warn'); return; }
       const open = orders.filter(function (o) { return o.state !== 'cerrada'; });
       if (open.length) { App.toast('Cierra el costo de ' + open[0].id + ' antes de cerrar el contenedor.', 'warn'); return; }
     }
     c.state = next;
-    const keys = next === 'transito' ? ['listo', 'transito'] : next === 'en_aduana' ? ['puerto', 'aduana'] : next === 'en_almacen' ? ['almacen'] : [];
+    const keys = next === 'transito' ? ['listo', 'transito'] : next === 'listo_extraer' ? ['puerto', 'extraer'] : next === 'en_almacen' ? ['almacen'] : [];
     c.milestones.forEach(function (m) { if (keys.indexOf(m.key) >= 0) { m.at = at; m.ref = ref; m.actor = 'Operador logístico · simulación'; } });
     if (next === 'transito') {
       c.shippedAt = at;
@@ -4305,9 +4558,11 @@ window.DATA = {
       c.receivedAt = at;
       orders.forEach(function (o) {
         if (App.receptionsFor(o.id).some(function (r) { return r.state !== 'cerrada'; })) return;
-        D.receptions.unshift({ id: App.nextReceptionId(), orderId: o.id, supplierId: o.supplierId, containerId: c.id, state: 'propuesta', warehouse: 'Almacén Central', proposedAt: at, evidence: false, docs: o.docs,
-          lines: o.lines.map(function (l) { return { sku: l.sku, ordered: Number(l.qty), received: Number(l.received), damaged: 0, differenceType: null }; }),
-          events: [{ at: at, label: 'Llegada documentada', text: c.id + ' · ' + ref + '. Pendiente conteo, sin entrada a stock.', actor: 'Operador logístico · simulación' }] });
+        const held = App.retentionsOf(o.id).filter(function (x) { return x.state === 'retenida'; });
+        const heldText = held.length ? ' Mercancía retenida fuera del conteo: ' + held.map(function (x) { return x.sku + ' ' + App.num(x.qty, 0) + ' u'; }).join(', ') + ' (saldo «Retenido», no faltante).' : '';
+        const proposal = App.buildReceptionProposal(o, at, { at: at, label: 'Llegada documentada', text: c.id + ' · ' + ref + '. Pendiente conteo, sin entrada a stock.' + heldText, actor: 'Operador logístico · simulación' });
+        proposal.containerId = c.id;
+        D.receptions.unshift(proposal);
       });
     }
     (c.events = c.events || []).push({ at: at, label: 'Contenedor: ' + C_STATES[next].label, text: 'Soporte del hito: ' + ref + '.', actor: 'Operador logístico · simulación' });
@@ -4548,9 +4803,10 @@ window.DATA = {
       const ordered = ol ? Number(ol.qty) : Number(rl.ordered);
       const received = ol ? Number(ol.received) : Number(rl.received);
       const rejected = ol ? Number(ol.rejected || 0) : 0;
+      const retained = ol ? App.retainedUnitsOf(o.id, rl.sku) : 0;
       return {
         rl: rl, ol: ol, sku: App.sku(rl.sku) || { sku: rl.sku, name: rl.sku },
-        ordered: ordered, received: received, pending: Math.max(0, ordered - received - rejected),
+        ordered: ordered, received: received, pending: Math.max(0, ordered - received - rejected - retained), retained: retained,
         damaged: Number(rl.damaged || 0), unitCost: ol ? App.lineProvisionalUnit(o, ol) : 0,
         currency: o ? o.currency : 'CUP', difference: rl.differenceType
       };
@@ -4590,6 +4846,7 @@ window.DATA = {
       const dis = x.pending <= 0 ? ' disabled' : '';
       return '<tr><td><div class="cell-main">' + esc(x.sku.name) + '</div><div class="cell-sub mono">' + esc(x.sku.sku) + '</div></td>' +
         '<td class="right">' + App.num(x.ordered, 0) + '</td><td class="right">' + App.num(x.received, 0) + '</td>' +
+        '<td class="right">' + (x.retained ? '<span class="badge badge-warning">' + App.num(x.retained, 0) + ' retenidas</span>' : '—') + '</td>' +
         '<td class="right"><b>' + App.num(x.pending, 0) + '</b></td>' +
         '<td class="right"><input class="input" id="cnt-' + esc(x.sku.sku) + '" type="number" min="0" max="' + x.pending + '" value="' + x.pending + '" style="width:90px"' + dis + ' /></td>' +
         '<td class="right"><input class="input" id="dmg-' + esc(x.sku.sku) + '" type="number" min="0" max="' + x.pending + '" value="0" style="width:80px"' + dis + ' /></td>' +
@@ -4605,8 +4862,9 @@ window.DATA = {
       '<div class="modal-head"><div style="flex:1"><h3>Conteo real · ' + r.id + '</h3><p>' + o.id + ' · ' + esc(App.supplierName(o.supplierId)) + ' · ' + esc(r.warehouse) + '</p></div>' +
       '<button class="icon-btn" aria-label="Cerrar" onclick="App.closeModal()">' + App.icon('x') + '</button></div>' +
       '<div class="modal-body">' +
-      '<div class="table-wrap"><table class="data"><thead><tr><th>Producto</th><th class="right">Pedido</th><th class="right">Ya recibido</th><th class="right">Pendiente</th><th class="right">Buenas ahora</th><th class="right">Dañadas</th><th>Diferencia</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      '<div class="table-wrap"><table class="data"><thead><tr><th>Producto</th><th class="right">Pedido</th><th class="right">Ya recibido</th><th class="right">Retenido</th><th class="right">Pendiente</th><th class="right">Buenas ahora</th><th class="right">Dañadas</th><th>Diferencia</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
       '<div class="alert alert-warn" style="margin-top:12px">' + App.icon('alert') + '<div><b>La diferencia no se borra:</b> el faltante normal encarece las unidades recibidas; el anormal abre reclamo. El sustituto necesita ficha de catálogo antes de venderse.</div></div>' +
+      (App.hasOpenRetention(o.id) ? '<div class="alert alert-info" style="margin-top:10px">' + App.icon('info') + '<div><b>Lo retenido no entra en el conteo</b> y no se clasifica como faltante: queda como saldo «Retenido» hasta liberarlo, devolverlo o decomisarlo.</div></div>' : '') +
       '<div class="form-grid" style="margin-top:12px">' +
       '<div class="field"><label for="rc-doc">Documento soporte</label><select class="select" id="rc-doc"><option value="recibo">Recibo</option><option value="factura">Factura</option><option value="captura">Captura de transferencia</option><option value="ninguno">Sin documento</option></select></div>' +
       '<div class="field"><label for="rc-ref">Referencia</label><input class="input" id="rc-ref" placeholder="Número del recibo o factura" /></div>' +
@@ -4627,7 +4885,7 @@ window.DATA = {
     if (valuation.error) { App.toast(valuation.error, 'warn'); return; }
     const counts = r.lines.map(function (rl) {
       const l = o.lines.find(function (x) { return x.sku === rl.sku; });
-      return { received: Number(App.val('cnt-' + rl.sku) || 0), damaged: Number(App.val('dmg-' + rl.sku) || 0), pending: l ? Math.max(0, Number(l.qty) - Number(l.received) - Number(l.rejected || 0)) : 0 };
+      return { received: Number(App.val('cnt-' + rl.sku) || 0), damaged: Number(App.val('dmg-' + rl.sku) || 0), pending: l ? App.lineCountable(o, l) : 0 };
     });
     if (counts.some(function (c) { return !Number.isFinite(c.received) || !Number.isFinite(c.damaged) || c.received < 0 || c.damaged < 0 || c.received + c.damaged > c.pending; })) {
       App.toast('Revisa las cantidades: no pueden ser negativas ni superar lo pendiente.', 'warn'); return;
@@ -4649,33 +4907,37 @@ window.DATA = {
       ol.rejected = Number(ol.rejected || 0) + dmg;
       rl.received = Number(ol.received);
       rl.damaged = Number(rl.damaged || 0) + dmg;
-      const remaining = Math.max(0, Number(ol.qty) - Number(ol.received) - Number(ol.rejected || 0));
+      const retained = App.retainedUnitsOf(o.id, ol.sku);
+      const remaining = App.lineCountable(o, ol);
+      rl.retained = retained;
       const chosen = App.val('dif-' + rl.sku);
       delete rl.classification;
       if (chosen) rl.differenceType = chosen;
       else if (dmg > 0) rl.differenceType = 'danado';
-      else if (remaining > 0 || Number(ol.received) < Number(ol.qty)) rl.differenceType = 'pendiente';
+      else if (remaining > 0) rl.differenceType = 'pendiente';
       else rl.differenceType = null;
       totalNow += got + dmg;
       if (got || dmg) detail.push(rl.sku + ': ' + got + ' buenas' + (dmg ? ', ' + dmg + ' dañadas' : ''));
     }
     if (totalNow <= 0) { App.toast('Registra al menos una unidad recibida o dañada.', 'warn'); return; }
-    const allDone = o.lines.every(function (l) { return Number(l.qty) - Number(l.received) - Number(l.rejected || 0) <= 0; });
-    o.state = allDone ? 'recibida_total' : 'recibida_parcial';
+    const countDone = o.lines.every(function (l) { return App.lineCountable(o, l) <= 0; });
+    const heldOpen = App.hasOpenRetention(o.id);
+    const orderDone = countDone && !heldOpen;
+    o.state = orderDone ? 'recibida_total' : 'recibida_parcial';
     o.receivedAt = D.TODAY;
     const docType = App.val('rc-doc');
     const ref = String(App.val('rc-ref') || '').trim();
     o.docs = { type: docType, ref: ref, amount: App.orderSubtotal(o), at: D.TODAY };
-    r.state = App.receptionDiffCount(r) ? 'con_diferencias' : allDone ? (r.lines.some(function (l) { return l.differenceType === 'pendiente'; }) ? 'con_diferencias' : 'confirmada') : 'en_conteo';
+    r.state = App.receptionDiffCount(r) ? 'con_diferencias' : countDone ? (r.lines.some(function (l) { return l.differenceType === 'pendiente'; }) ? 'con_diferencias' : 'confirmada') : 'en_conteo';
     r.countedAt = D.TODAY;
-    r.confirmedAt = allDone ? D.TODAY : null;
+    r.confirmedAt = countDone ? D.TODAY : null;
     r.docs = o.docs;
     r.evidence = true;
-    (r.events = r.events || []).push({ at: D.TODAY, label: allDone ? 'Recepción confirmada' : 'Conteo parcial', text: detail.join(' · ') + '. Documento: ' + App.docsLabel(o.docs) + '.', actor: 'Almacén Central' });
-    App.addEvent(o, allDone ? 'Recepción completa' : 'Recepción parcial', detail.join(' · ') + '. Documento: ' + App.docsLabel(o.docs) + '. Costo provisional registrado.', 'Almacén Central');
+    (r.events = r.events || []).push({ at: D.TODAY, label: countDone ? 'Recepción confirmada' : 'Conteo parcial', text: detail.join(' · ') + '. Documento: ' + App.docsLabel(o.docs) + '.' + (heldOpen ? ' Queda saldo retenido sin contar: no es faltante.' : ''), actor: 'Almacén Central' });
+    App.addEvent(o, orderDone ? 'Recepción completa' : 'Recepción parcial', detail.join(' · ') + '. Documento: ' + App.docsLabel(o.docs) + '. Costo provisional registrado.' + (heldOpen ? ' La orden no se cierra mientras haya mercancía retenida.' : ''), 'Almacén Central');
     App.addAccounting('Recepción valorada', r.id, o.id, App.orderReceivedValue(o), o.currency, 'emitido', 'Valor provisional de las unidades recibidas.');
     App.closeModal();
-    App.toast(allDone ? 'Recepción confirmada. Costo provisional registrado.' : 'Conteo parcial guardado; la recepción sigue abierta.', 'success');
+    App.toast(orderDone ? 'Recepción confirmada. Costo provisional registrado.' : countDone ? 'Conteo completo: queda saldo retenido pendiente de resolver antes de cerrar.' : 'Conteo parcial guardado; la recepción sigue abierta.', 'success');
     App.render();
   };
 
@@ -4712,10 +4974,11 @@ window.DATA = {
       x.rl.classification = v;
       if (v !== 'pendiente' && x.ol) x.ol.rejected = Number(x.ol.rejected || 0) + x.pending;
     });
-    const pending = choices.indexOf('pendiente') >= 0 || App.orderRemainingUnits(o) > 0;
+    const pending = choices.indexOf('pendiente') >= 0 || App.orderOutstandingUnits(o) > 0;
+    const heldOpen = App.hasOpenRetention(o.id);
     r.state = pending ? 'en_conteo' : 'confirmada';
     r.confirmedAt = pending ? null : D.TODAY;
-    o.state = pending ? 'recibida_parcial' : 'recibida_total';
+    o.state = (pending || heldOpen) ? 'recibida_parcial' : 'recibida_total';
     (r.events = r.events || []).push({ at: D.TODAY, label: 'Diferencias clasificadas', text: App.receptionLines(r).map(function (x) { return x.sku.sku + ': ' + App.diffLabel(x.difference); }).join(' · '), actor: 'Almacén Central' });
     App.closeModal();
     App.toast('Diferencias clasificadas. La recepción queda confirmada.', 'success');
@@ -4734,10 +4997,11 @@ window.DATA = {
       D.receptions.unshift(r);
     }
     r.lines = o.lines.map(function (l) {
-      const remaining = Math.max(0, Number(l.qty) - Number(l.received) - Number(l.rejected || 0));
+      const retained = App.retainedUnitsOf(o.id, l.sku);
+      const remaining = App.lineCountable(o, l);
       return {
-        sku: l.sku, ordered: Number(l.qty), received: Number(l.received), damaged: Number(l.rejected || 0), substitute: 0,
-        differenceType: remaining > 0 || Number(l.received) < Number(l.qty) ? 'pendiente' : null
+        sku: l.sku, ordered: Number(l.qty), received: Number(l.received), retained: retained, damaged: Number(l.rejected || 0), substitute: 0,
+        differenceType: remaining > 0 ? 'pendiente' : null
       };
     });
     r.state = o.state === 'recibida_total' ? (r.lines.some(function (l) { return !!l.differenceType; }) ? 'con_diferencias' : 'confirmada') : 'en_conteo';
@@ -4764,6 +5028,12 @@ window.DATA = {
   /* La recepción de la orden no puede cerrarse con diferencias abiertas. */
   const baseOpenClose = App.openClose;
   App.openClose = function (id) {
+    const held = App.retentionsOf(id).find(function (x) { return x.state === 'retenida'; });
+    if (held) {
+      App.toast(held.id + ': hay ' + App.num(held.qty, 0) + ' unidades retenidas. Libera, devuelve o decomisa antes de cerrar el costo.', 'warn');
+      App.openRetentionResolve(held.id);
+      return;
+    }
     const diff = App.receptionsFor(id).find(function (r) { return r.state === 'con_diferencias'; });
     if (diff) {
       App.toast('Clasifica la diferencia de ' + diff.id + ' antes de cerrar el costo.', 'warn');
@@ -4774,6 +5044,13 @@ window.DATA = {
   };
   const baseNextAction = App.nextAction;
   App.nextAction = function (o) {
+    if (o && App.hasOpenRetention(o.id)) {
+      const c = o.containerId ? App.container(o.containerId) : null;
+      if (o.receivedAt || (c && c.state === 'en_almacen')) {
+        const x = App.retentionsOf(o.id).find(function (r) { return r.state === 'retenida'; });
+        return { label: 'Resolver retención', icon: 'alert', onclick: "App.openRetentionResolve('" + x.id + "')", primary: true };
+      }
+    }
     if (o && o.state === 'recibida_total') {
       const r = App.receptionsFor(o.id).find(function (x) { return x.state === 'con_diferencias'; });
       if (r) return { label: 'Clasificar diferencia', icon: 'alert', onclick: "App.nav('#/recepciones/" + r.id + "')", primary: true };
@@ -5053,6 +5330,14 @@ window.DATA = {
   const baseAlerts = App.alerts;
   App.alerts = function () {
     const list = baseAlerts ? baseAlerts() : [];
+    const held = (D.retentions || []).filter(function (x) { return x.state === 'retenida'; });
+    if (held.length) {
+      list.push({
+        label: 'Mercancía retenida', count: held.length, icon: 'alert', severity: 'warn',
+        detail: held.map(function (x) { return x.id + ' · ' + x.orderId + ' · ' + x.sku + ' ' + App.num(x.qty, 0) + ' u · ' + (App.retentionLabels[x.reason] || x.reason); }).join(' · ') + ' · bloquea el cierre del contenedor y de la orden.',
+        route: '#/ordenes/' + held[0].orderId
+      });
+    }
     const diffs = D.ledger.filter(function (m) { return m.state === 'con_diferencias'; });
     if (diffs.length) {
       list.push({
@@ -5128,6 +5413,233 @@ window.DATA = {
     }).join('');
   };
 
+  /* ---------------- mercancía retenida (PC-06) ----------------
+     Marcador sobre una línea: no cambia el hito del contenedor ni crea un estado. */
+  const RET_STATES = {
+    retenida: { label: 'Retenida', cls: 'badge-warning' },
+    liberada: { label: 'Liberada', cls: 'badge-success' },
+    devuelta: { label: 'Devuelta', cls: 'badge-neutral' },
+    decomisada: { label: 'Decomisada', cls: 'badge-danger' }
+  };
+  App.retentionBadge = (s) => badge(RET_STATES, s);
+  /* Estado de la línea a causa de la retención: Normal / Retenida / Liberada (+ resueltas). */
+  App.lineRetentionState = function (o, l) {
+    const list = App.retentionsOf(o.id).filter(function (x) { return x.sku === l.sku; });
+    if (!list.length) return 'normal';
+    if (list.some(function (x) { return x.state === 'retenida'; })) return 'retenida';
+    if (list.some(function (x) { return x.state === 'decomisada'; })) return 'decomisada';
+    if (list.some(function (x) { return x.state === 'devuelta'; })) return 'devuelta';
+    return 'liberada';
+  };
+  App.lineRetentionBadge = function (o, l) {
+    const s = App.lineRetentionState(o, l);
+    if (s === 'normal') return '<span class="badge badge-outline">Normal</span>';
+    return App.retentionBadge(s);
+  };
+
+  App.buildReceptionProposal = function (o, at, event) {
+    return {
+      id: App.nextReceptionId(), orderId: o.id, supplierId: o.supplierId, containerId: o.containerId || null,
+      state: 'propuesta', warehouse: 'Almacén Central', proposedAt: at, countedAt: null, confirmedAt: null, closedAt: null,
+      evidence: false, docs: o.docs, events: [event],
+      lines: o.lines.map(function (l) {
+        return { sku: l.sku, ordered: Number(l.qty), received: Number(l.received), retained: App.retainedUnitsOf(o.id, l.sku), damaged: 0, differenceType: null };
+      })
+    };
+  };
+
+  App.openRetention = function (orderId) {
+    const o = App.order(orderId);
+    if (!o) return;
+    if (o.cost) { App.toast('El costo ya está cerrado: la retención se resolvió antes del cierre.', 'warn'); return; }
+    const options = o.lines.filter(function (l) { return App.lineCountable(o, l) > 0; });
+    if (!options.length) { App.toast('No hay cantidad pendiente de resolver en esta orden.', 'warn'); return; }
+    App.state.retentionOrderId = o.id;
+    App.modal(
+      '<div class="modal-head"><div style="flex:1"><h3>Registrar mercancía retenida</h3><p>' + o.id + ' · ' + esc(App.supplierName(o.supplierId)) + ' · simulación</p></div>' +
+      '<button class="icon-btn" aria-label="Cerrar" onclick="App.closeModal()">' + App.icon('x') + '</button></div>' +
+      '<div class="modal-body"><p class="section-note">La retención marca una línea (o parte de su cantidad). El contenedor conserva su hito y la orden sigue su ruta: lo retenido no es faltante ni «no llegó».</p>' +
+      '<div class="form-grid">' +
+      '<div class="field"><label for="rt-sku">Línea afectada *</label><select class="select" id="rt-sku" onchange="App.recalcRetention()">' +
+      options.map(function (l) { return '<option value="' + l.sku + '">' + esc((App.sku(l.sku) || {}).name || l.sku) + ' · pendientes ' + App.num(App.lineCountable(o, l), 0) + '</option>'; }).join('') +
+      '</select></div>' +
+      '<div class="field"><label for="rt-qty">Cantidad retenida *</label><input class="input" id="rt-qty" type="number" min="1" value="' + App.num(App.lineCountable(o, options[0]), 0) + '" /></div>' +
+      '<div class="field"><label for="rt-reason">Motivo *</label><select class="select" id="rt-reason">' +
+      Object.keys(App.retentionLabels).map(function (k) { return '<option value="' + k + '">' + App.retentionLabels[k] + '</option>'; }).join('') + '</select></div>' +
+      '<div class="field"><label for="rt-exp">Gasto adicional (' + o.currency + ') *</label><input class="input" id="rt-exp" type="number" min="0" step="0.01" value="0" /></div>' +
+      '<div class="field"><label for="rt-start">Fecha de inicio *</label><input class="input" id="rt-start" type="date" value="' + D.TODAY + '" /></div>' +
+      '<div class="field"><label for="rt-eta">Fecha estimada de resolución *</label><input class="input" id="rt-eta" type="date" value="' + ((App.container(o.containerId) || {}).etaAt || o.expectedAt || D.TODAY) + '" /></div>' +
+      '</div>' +
+      '<div class="field" style="margin-top:10px"><label for="rt-detail">Detalle y documento soporte</label><input class="input" id="rt-detail" placeholder="Qué falta y con qué documento se demuestra" /></div>' +
+      '<div id="retPreview" style="margin-top:12px"></div>' +
+      '<div class="alert alert-info" style="margin-top:10px">' + App.icon('info') + '<div>El gasto de la retención se asigna <b>solo a esta línea</b> y no se reparte entre el contenedor. Si la mercancía se pierde, el gasto pasa al período.</div></div>' +
+      '</div><div class="modal-foot"><button class="btn btn-ghost" onclick="App.closeModal()">Cancelar</button>' +
+      '<button class="btn btn-primary" onclick="App.doRetention(\'' + o.id + '\')">' + App.icon('alert') + 'Registrar retención</button></div>', 'lg');
+    App.recalcRetention();
+  };
+  App.recalcRetention = function () {
+    const box = document.getElementById('retPreview');
+    if (!box) return;
+    const sku = App.val('rt-sku');
+    const qty = Number(App.val('rt-qty') || 0);
+    const eta = App.val('rt-eta');
+    const o = App.order(App.state.retentionOrderId);
+    const c = o && o.containerId ? App.container(o.containerId) : null;
+    const ref = (c && c.etaAt) || (o && o.expectedAt) || null;
+    const risky = ref ? String(eta) > String(ref) : true;
+    box.innerHTML = '<div class="kv"><span>Unidades bloqueadas</span><span>' + App.num(qty, 0) + ' de ' + (o ? App.num((o.lines.find(function (l) { return l.sku === sku; }) || {}).qty || 0, 0) : 0) + '</span></div>' +
+      '<div class="kv"><span>Hito actual del contenedor</span><span>' + (c ? C_STATES[c.state].label : 'Sin contenedor') + '</span></div>' +
+      '<div class="kv"><span>ETA del envío</span><span>' + (ref ? App.fmtDate(ref) : '—') + '</span></div>' +
+      (risky ? '<div class="kv"><span>Lectura</span><span><b>ETA incierta:</b> la resolución cae después de la llegada prevista</span></div>' : '');
+  };
+  App.doRetention = function (orderId) {
+    const o = App.order(orderId);
+    if (!o) return;
+    const sku = App.val('rt-sku');
+    const qty = Number(App.val('rt-qty') || 0);
+    const reason = App.val('rt-reason');
+    const expense = Number(App.val('rt-exp') || 0);
+    const startAt = App.val('rt-start');
+    const etaAt = App.val('rt-eta');
+    const detail = String(App.val('rt-detail') || '').trim();
+    const l = (o.lines || []).find(function (x) { return x.sku === sku; });
+    const available = l ? App.lineCountable(o, l) : 0;
+    if (!l || !qty || qty < 0 || qty > available) { App.toast('La cantidad retenida debe estar entre 1 y ' + App.num(available, 0) + ' unidades pendientes.', 'warn'); return; }
+    if (!App.retentionLabels[reason] || !Number.isFinite(expense) || expense < 0) { App.toast('Selecciona el motivo y un gasto no negativo.', 'warn'); return; }
+    if (!startAt || !etaAt || !/^\d{4}-\d{2}-\d{2}$/.test(startAt) || !/^\d{4}-\d{2}-\d{2}$/.test(etaAt) || etaAt < startAt) { App.toast('Revisa las fechas: la estimación no puede ser anterior al inicio.', 'warn'); return; }
+    if (detail.length < 4) { App.toast('Describe qué falta y con qué documento se libera.', 'warn'); return; }
+    const ret = { id: App.nextRetentionId(), orderId: o.id, containerId: o.containerId || null, supplierId: o.supplierId,
+      sku: sku, qty: qty, reason: reason, state: 'retenida', detail: detail, startAt: startAt, etaAt: etaAt,
+      expense: expense, currency: o.currency, docs: 'Simulación ' + D.TODAY, events: [
+        { at: startAt, label: 'Retención registrada', text: App.num(qty, 0) + ' unidades de ' + sku + ' · ' + App.retentionLabels[reason] + '. Gasto adicional ' + App.money(expense, o.currency) + ' solo para esta línea.', actor: D.user.name }
+      ] };
+    (D.retentions = D.retentions || []).unshift(ret);
+    App.addEvent(o, 'Mercancía retenida', ret.id + ' · ' + App.num(qty, 0) + ' unidades de ' + sku + ': ' + App.retentionLabels[reason] + '. ' + detail, D.user.name);
+    const c = o.containerId ? App.container(o.containerId) : null;
+    if (c) (c.events = c.events || []).push({ at: startAt, label: 'Retención en una línea', text: ret.id + ' · ' + sku + ' (' + App.num(qty, 0) + ' u). El hito del contenedor no cambia: ' + C_STATES[c.state].label + '.', actor: D.user.name });
+    App.closeModal();
+    App.toast('Retención ' + ret.id + ' registrada. La orden queda pendiente de esa cantidad hasta resolver.', 'success');
+    App.render();
+  };
+
+  App.openRetentionResolve = function (id) {
+    const x = (D.retentions || []).find(function (r) { return r.id === id; });
+    if (!x) return;
+    const o = App.order(x.orderId);
+    const sup = App.supplier(x.supplierId) || {};
+    App.modal(
+      '<div class="modal-head"><div style="flex:1"><h3>Resolver retención · ' + x.id + '</h3><p>' + o.id + ' · ' + esc((App.sku(x.sku) || {}).name || x.sku) + ' · ' + esc(sup.name || '') + '</p></div>' +
+      '<button class="icon-btn" aria-label="Cerrar" onclick="App.closeModal()">' + App.icon('x') + '</button></div>' +
+      '<div class="modal-body">' +
+      '<div class="kv"><span>Estado</span><span>' + App.retentionBadge(x.state) + '</span></div>' +
+      '<div class="kv"><span>Motivo</span><span>' + esc(App.retentionLabels[x.reason] || x.reason) + '</span></div>' +
+      '<div class="kv"><span>Cantidad retenida</span><span>' + App.num(x.qty, 0) + ' u</span></div>' +
+      '<div class="kv"><span>Inicio / estimación</span><span>' + App.fmtDate(x.startAt) + ' → ' + App.fmtDate(x.etaAt) + (App.retentionEtaUncertain(x) ? ' · incierta' : '') + '</span></div>' +
+      '<div class="kv"><span>Gasto adicional</span><span>' + App.money(x.expense, x.currency) + ' · solo esta línea</span></div>' +
+      '<p class="section-note">' + esc(x.detail || '') + '</p>' +
+      (x.state === 'retenida' ?
+        '<div class="form-grid" style="margin-top:10px">' +
+        '<div class="field"><label for="rr-state">Resolución *</label><select class="select" id="rr-state" onchange="App.recalcRetentionResolve()">' +
+        '<option value="liberada">Liberada · entra al conteo</option>' +
+        '<option value="devuelta">Devuelta al proveedor</option>' +
+        '<option value="decomisada">Decomisada</option></select></div>' +
+        '<div class="field"><label for="rr-date">Fecha de la resolución *</label><input class="input" id="rr-date" type="date" value="' + D.TODAY + '" /></div>' +
+        '<div class="field"><label for="rr-doc">Documento soporte *</label><input class="input" id="rr-doc" placeholder="Certificado UN38.3, acta de liberación, acta de decomiso" /></div>' +
+        '<div class="field"><label for="rr-exp">Gasto adicional acumulado (' + x.currency + ')</label><input class="input" id="rr-exp" type="number" min="0" step="0.01" value="' + Number(x.expense || 0) + '" /></div>' +
+        '</div><div id="retResPreview" style="margin-top:12px"></div>' +
+        '<div class="alert alert-warn" style="margin-top:10px">' + App.icon('alert') + '<div><b>El expediente no se cierra con retenciones abiertas.</b> Liberada: se propone un conteo de esas unidades. Devuelta o decomisada: la cantidad queda resuelta como pérdida del período y su gasto no se capitaliza.</div></div>'
+        :
+        '<div class="alert alert-success">' + App.icon('checkCircle') + '<div><b>Resuelta:</b> ' + App.retentionStateLabels[x.state] + ' el ' + App.fmtDate(x.resolvedAt) + ' · ' + esc(x.resolveDoc || '') + '</div></div>') +
+      '</div><div class="modal-foot"><button class="btn btn-ghost" onclick="App.closeModal()">Cerrar</button>' +
+      (x.state === 'retenida' ? '<button class="btn btn-primary" onclick="App.doRetentionResolve(\'' + x.id + '\')">' + App.icon('check') + 'Guardar resolución</button>' : '') +
+      '</div>', 'lg');
+    App.recalcRetentionResolve();
+  };
+  App.recalcRetentionResolve = function () {
+    const box = document.getElementById('retResPreview');
+    if (!box) return;
+    const state = App.val('rr-state');
+    const exp = Number(App.val('rr-exp') || 0);
+    const msg = state === 'liberada'
+      ? 'El gasto ' + App.money(exp) + ' se capitaliza en esta línea y las unidades entran al próximo conteo.'
+      : 'El gasto ' + App.money(exp) + ' queda como gasto del período: no sube el costo del inventario.';
+    box.innerHTML = '<div class="alert alert-info">' + App.icon('info') + '<div>' + msg + '</div></div>';
+  };
+  App.doRetentionResolve = function (id) {
+    const x = (D.retentions || []).find(function (r) { return r.id === id; });
+    if (!x || x.state !== 'retenida') return;
+    const o = App.order(x.orderId);
+    const state = App.val('rr-state');
+    const at = App.val('rr-date');
+    const doc = String(App.val('rr-doc') || '').trim();
+    const expense = Number(App.val('rr-exp') || 0);
+    if (['liberada', 'devuelta', 'decomisada'].indexOf(state) < 0) { App.toast('Elige una resolución válida.', 'warn'); return; }
+    if (!at || !/^\d{4}-\d{2}-\d{2}$/.test(at) || at < x.startAt) { App.toast('Fecha de resolución inválida: debe ser posterior al inicio.', 'warn'); return; }
+    if (doc.length < 3) { App.toast('Registra el documento que respalda la resolución.', 'warn'); return; }
+    if (!Number.isFinite(expense) || expense < 0) { App.toast('El gasto adicional debe ser un importe no negativo.', 'warn'); return; }
+    x.previousExpense = Number(x.expense || 0);
+    x.expense = expense;
+    x.state = state;
+    x.resolvedAt = at;
+    x.resolveDoc = doc;
+    (x.events = x.events || []).push({ at: at, label: 'Retención ' + App.retentionStateLabels[state], text: doc + ' · gasto ' + App.money(expense, x.currency) + '.', actor: D.user.name });
+    const l = (o.lines || []).find(function (y) { return y.sku === x.sku; });
+    if (state === 'liberada') {
+      const c = o.containerId ? App.container(o.containerId) : null;
+      const active = App.receptionsFor(o.id).some(function (r) { return ['propuesta', 'en_conteo', 'con_diferencias'].indexOf(r.state) >= 0; });
+      if (c && c.state === 'en_almacen' && !active) {
+        D.receptions.unshift(App.buildReceptionProposal(o, at, { at: at, label: 'Recepción por liberación', text: x.id + ' liberada: ' + App.num(x.qty, 0) + ' u (' + doc + ') entran al conteo. Lo retenido dejó de ser saldo.', actor: D.user.name }));
+      }
+      App.addEvent(o, 'Mercancía liberada', x.id + ': ' + App.num(x.qty, 0) + ' u de ' + x.sku + ' liberadas. ' + (c && c.state === 'en_almacen' ? 'Recepción propuesta, pendiente de conteo.' : 'Se contará al llegar a almacén.'), D.user.name);
+      App.toast('Retención liberada. ' + App.num(x.qty, 0) + ' unidades quedan disponibles para el conteo.', 'success');
+    } else {
+      if (l) l.rejected = Number(l.rejected || 0) + Number(x.qty);
+      App.receptionsFor(o.id).forEach(function (r) {
+        if (r.state === 'cerrada') return;
+        (r.lines || []).forEach(function (rl) {
+          if (rl.sku !== x.sku) return;
+          rl.retained = 0;
+          rl.differenceType = 'faltante_anormal';
+          rl.classification = 'faltante_anormal';
+        });
+        if (r.state === 'propuesta' || r.state === 'en_conteo') r.state = 'con_diferencias';
+      });
+      if (!App.hasOpenRetention(o.id) && App.orderOutstandingUnits(o) <= 0 && ['recibida_parcial', 'recibida_total'].indexOf(o.state) >= 0) o.state = 'recibida_total';
+      App.addEvent(o, 'Mercancía ' + App.retentionStateLabels[state].toLowerCase(), x.id + ': ' + App.num(x.qty, 0) + ' u de ' + x.sku + ' sin ingreso a stock. Costo proporcional y gasto de ' + App.money(expense, x.currency) + ' van al período.', D.user.name);
+      if (expense > 0) App.addAccounting('Gasto por retención ' + App.retentionStateLabels[state].toLowerCase(), x.id, o.id, expense, x.currency, 'emitido', 'Gasto del período por mercancía no recuperable: no capitalizable.');
+      App.toast('Retención resuelta como ' + App.retentionStateLabels[state].toLowerCase() + '. La pérdida va al período.', 'success');
+    }
+    App.closeModal();
+    App.render();
+  };
+
+  App.retentionCard = function (o) {
+    const list = App.retentionsOf(o.id);
+    if (!list.length) return '';
+    const open = list.filter(function (x) { return x.state === 'retenida'; });
+    const units = open.reduce(function (a, x) { return a + Number(x.qty); }, 0);
+    const expense = open.reduce(function (a, x) { return a + Number(x.expense || 0); }, 0);
+    return '<div class="card card-pad"><div class="card-head"><div class="card-title">Mercancía retenida</div><div class="spacer"></div>' +
+      (open.length ? '<span class="badge badge-warning">' + open.length + ' abierta(s)</span>' : '<span class="badge badge-success">Sin retenciones abiertas</span>') + '</div>' +
+      '<div class="table-wrap" style="border:none"><table class="data"><thead><tr><th>Línea</th><th class="right">Retenida</th><th>Motivo</th><th>Inicio → estimación</th><th class="right">Gasto de la línea</th><th>Estado</th><th></th></tr></thead><tbody>' +
+      list.map(function (x) {
+        const uncertain = x.state === 'retenida' && App.retentionEtaUncertain(x);
+        return '<tr><td><div class="cell-main">' + esc((App.sku(x.sku) || {}).name || x.sku) + '</div><div class="cell-sub mono">' + esc(x.sku) + ' · ' + esc(x.id) + '</div></td>' +
+          '<td class="right"><b>' + App.num(x.qty, 0) + '</b></td>' +
+          '<td class="small">' + esc(App.retentionLabels[x.reason] || x.reason) + '<div class="cell-sub">' + esc(x.detail || '') + '</div></td>' +
+          '<td class="small">' + App.fmtDate(x.startAt) + ' → ' + App.fmtDate(x.etaAt) + (uncertain ? '<div class="cell-sub"><b>ETA incierta</b> (el envío llega antes)</div>' : '') + '</td>' +
+          '<td class="right">' + App.money(x.expense, x.currency) + '</td>' +
+          '<td>' + App.retentionBadge(x.state) + '</td>' +
+          '<td class="right"><button class="btn btn-ghost btn-sm" onclick="App.openRetentionResolve(\'' + x.id + '\')">' + (x.state === 'retenida' ? 'Resolver' : 'Ver expediente') + '</button></td></tr>';
+      }).join('') + '</tbody></table></div>' +
+      (units ? '<div class="kv" style="margin-top:10px"><span>Saldo retenido</span><span><b>' + App.num(units, 0) + ' u</b> · existen y valen, no son stock vendible</span></div>' +
+        '<div class="kv"><span>Gasto de las retenciones abiertas</span><span>' + App.money(expense, o.currency) + ' · asignado a su línea, no al contenedor</span></div>' : '') +
+      (o.cost ? '<p class="section-note">Costo cerrado: las retenciones de esta orden quedaron resueltas antes del cierre.</p>'
+        : '<div class="row-wrap" style="margin-top:10px"><button class="btn btn-outline btn-sm" onclick="App.openRetention(\'' + o.id + '\')">' + App.icon('alert') + 'Registrar otra retención</button>' +
+        (open.length ? '<span class="small muted">El contenedor y la orden no se cierran hasta liberar, devolver o decomisar cada retención.</span>' : '') + '</div>') +
+      '</div>';
+  };
+
   /* ---------------- afterRender (enlaces profundos) ---------------- */
   const prevAfter = App.afterRender;
   App.afterRender = function (res) {
@@ -5151,7 +5663,6 @@ window.DATA = {
     }
   };
 })();
-
 </script>
 <script>
 /* Pantallas: Resumen, Proveedores y ficha del proveedor.
@@ -5253,7 +5764,7 @@ window.DATA = {
       '<div class="stage-flow">' + stages.map(function (s, i) {
         return (i ? '<div class="stage-arrow">›</div>' : '') + '<div class="stage" onclick="App.nav(\'' + s.route + '\')"><div class="stage-count">' + s.count + '</div><div class="stage-label">' + esc(s.label) + '</div><div class="stage-sub">' + esc(s.sub) + '</div></div>';
       }).join('') + '</div>' +
-      '<p class="section-note">La solicitud no suma tránsito. El compromiso empieza al aprobar la orden. El tránsito existe y vale, pero no se puede vender.</p></div>' +
+      '<p class="section-note">La solicitud en cotización no suma en camino; aprobada ya descuenta necesidad como «en proceso». El compromiso empieza al aprobar la orden. El tránsito existe y vale, pero no se puede vender.</p></div>' +
 
       '<div class="card card-pad"><div class="card-head"><div class="card-title">Alertas del ciclo</div><div class="spacer"></div><span class="badge badge-neutral">' + alerts.reduce(function (a, x) { return a + x.count; }, 0) + '</span></div>' +
       (alerts.length ? '<div class="col" style="gap:8px">' + alerts.map(function (a) {
@@ -5439,7 +5950,6 @@ window.DATA = {
       '</div></div>';
   };
 })();
-
 </script>
 <script>
 /* P-01 · Bandeja de sugerencias: cálculo, solicitudes, capital inmovilizado y oferta. */
@@ -5456,6 +5966,28 @@ window.DATA = {
     return n1(c.L) + ' d<div class="cell-sub">' + esc(c.leadSource) + ' · plazo ' + n1(c.p75) + ' · cot ' + n0(c.quote) + '</div>';
   }
 
+  function etaText(x) {
+    return x.eta ? App.fmtDate(x.eta) + (x.uncertain ? ' · incierta' : '') : 'sin ETA';
+  }
+  /* En camino en la fila: cantidad, documento, hito actual y ETA. */
+  function inboundCell(c) {
+    const inb = c.inbound || { items: [] };
+    const parts = [];
+    if (inb.firm || inb.process) {
+      parts.push('<div class="cell-sub">' + (inb.firm ? 'confirmado ' + n0(inb.firm) : '') + (inb.firm && inb.process ? ' · ' : '') + (inb.process ? 'en proceso ' + n0(inb.process) : '') + '</div>');
+    }
+    if (inb.risk) parts.push('<div class="cell-sub">con riesgo ' + n0(inb.risk) + ' · ETA incierta</div>');
+    if (c.intSum) parts.push('<div class="cell-sub">transferencia ' + n0(c.intSum) + '</div>');
+    if (c.intReq) parts.push('<div class="cell-sub">+' + n0(c.intReq) + ' transf. solicitadas · no suma</div>');
+    inb.items.slice(0, 2).forEach(function (x) {
+      parts.push('<div class="cell-sub mono">' + n0(x.qty) + ' · ' + esc(x.doc) + '</div>');
+      parts.push('<div class="cell-sub">' + esc(x.hito) + ' · ' + esc(etaText(x)) + '</div>');
+    });
+    if (inb.items.length > 2) parts.push('<div class="cell-sub muted">+' + (inb.items.length - 2) + ' más en el detalle</div>');
+    if (c.excessProject) parts.push('<div class="cell-sub" style="color:var(--warning);font-weight:600">exceso proyectado → 0</div>');
+    return parts.join('');
+  }
+
   function reqOf(c) {
     if (!c.requestId) return null;
     return D.solicitudes.find(function (s) { return s.id === c.requestId; }) || null;
@@ -5463,11 +5995,11 @@ window.DATA = {
 
   function acciones(c) {
     const detalle = '<button class="btn btn-ghost btn-sm" onclick="App.openSuggestion(\'' + c.sku + '\')">Detalle</button>';
-    if (c.state === 'en_solicitud') {
+    if (c.locked && c.lockKind === 'descartada') return detalle;
+    if (c.locked) {
       return (c.orderId ? '<button class="btn btn-outline btn-sm" onclick="App.nav(\'#/ordenes/' + c.orderId + '\')">Orden</button>' : '') +
         (c.requestId && !c.orderId ? '<button class="btn btn-outline btn-sm" onclick="App.openSolicitud(\'' + c.requestId + '\')">Solicitud</button>' : '') + detalle;
     }
-    if (c.state === 'descartada') return detalle;
     if (c.adjustment && c.adjustment.requiresApproval && !c.adjustment.approvedAt) return '<button class="btn btn-primary btn-sm" onclick="App.openAdjustmentApproval(\'' + c.sku + '\')">Aprobar ajuste · simulación</button>' + detalle;
     if (c.policyPending) return '<span class="badge badge-warning">Política pendiente</span>' +
       '<button class="btn btn-primary btn-sm" onclick="App.openRequest(\'' + c.sku + '\')">Solicitud / cotizar</button>' + detalle;
@@ -5501,7 +6033,8 @@ window.DATA = {
         { h: 'Grano y variabilidad', d: 'Negocio + variante, con desglose por almacén. La serie diaria usa los mismos días para VD, CV y desviación muestral. Si solo hay resumen, el CV es agregado ficticio, no serie medida.', f: 'σd muestral: n − 1 · CV = σd / VD histórica' },
         { h: 'Lead L', d: 'Cotización más el P75 de entregas observadas del proveedor. Con menos de tres muestras se usa lo prometido o la referencia de categoría.', f: 'L = cotización + P75 · respaldo: prometido o categoría' },
         { h: 'Cobertura', d: 'Días que dura el stock al ritmo actual. Se compara con el lead total, no con el plazo prometido.', f: 'cobertura = stock ÷ VD' },
-        { h: 'En camino', d: 'Tránsito externo más transferencias internas aprobadas o enviadas. La transferencia solicitada se muestra pero no suma.', f: 'externo = pedido − recibido − rechazado · interno solo si aprobado o enviado' },
+        { h: 'En camino', d: 'Cantidad pendiente de las compras abiertas, ubicada en su fecha estimada de llegada: confirmado (orden aprobada en adelante), en proceso (orden por aprobar y solicitud aprobada) y con riesgo (mercancía retenida, ETA incierta). Los borradores no cuentan. La transferencia solicitada se muestra pero no suma.', f: 'en camino = pedido − recibido confirmado · día por día = stock + llegadas por fecha − VD × días' },
+        { h: 'Exceso proyectado', d: 'Si lo que ya viene rebasa el stock máximo al llegar, la bandera aparece y la sugerencia queda en cero: no se compra encima de un almacén que ya va a llenarse.', f: 'stock del día + llegadas firmes > stock máximo' },
         { h: 'Sugerencia', d: 'Stock ya vendible: no restar reservas otra vez. Necesidad cero no aplica MOQ. Con necesidad positiva: MOQ antes de lote, techo recortado a múltiplo; bajo MOQ o exceso causado por MOQ > ' + moqExcessLimitPct + '% de necesidad cruda (D-23), posponer. Cero muestra el motivo.', f: 'necesidad → máx(necesidad, MOQ) → lote → techo compatible → límite D-23' },
         { h: 'Capital', d: 'Valor de la sugerencia con el costo puesto en almacén. Ordena por dinero, no solo por unidades.', f: 'capital = Q × costo puesto (último cierre → PMP → cotización → referencia)' },
         { h: 'Confianza', d: 'Costo positivo de cierre/PMP, ≥ ' + minAvailableDays + ' días disponibles y ≥ ' + minSellingDays + ' con venta, lead observado. Cotización/categoría no valida costo. Historial insuficiente siempre fuerza Baja.', f: 'Alta 3/3 · Media 2/3 con historia válida · Baja si historia insuficiente o ≤ 1/3' },
@@ -5586,17 +6119,16 @@ window.DATA = {
           '<td class="right"><b>' + n2(c.vd) + '</b><div class="cell-sub">' + esc(c.vdSource) + '</div><div class="cell-sub">' + n0(c.sold) + ' / ' + n0(c.availableDays) + ' d · ' + n0(c.sellingDays) + ' con venta</div></td>' +
           '<td class="right">' + leadCell(c) + '</td>' +
           '<td class="right"><b>' + n1(c.coverage) + ' d</b><div class="cell-sub">stock ' + n0(c.stock) + '</div></td>' +
-          '<td class="right">' + n0(camino) + (c.ext ? '<div class="cell-sub">ext ' + n0(c.ext) + (c.intSum ? ' · int ' + n0(c.intSum) : '') + '</div>' : '') +
-          (c.intReq ? '<div class="cell-sub">+' + n0(c.intReq) + ' solicitadas · no suma</div>' : '') + '</td>' +
+          '<td class="right">' + n0(camino) + inboundCell(c) + '</td>' +
           '<td class="right"><b>' + n0(qtyShown) + '</b>' + (qtyShown > 0 ? '<div class="cell-sub">' + qtySub + '</div>' : '<div class="cell-sub">' + esc(c.zeroReason) + '</div>') + '</td>' +
           '<td class="right">' + App.money(capShown) + '<div class="cell-sub">' + (c.landed ? App.money(c.landed) + ' / u' : 'sin costo') + '</div></td>' +
           '<td>' + App.confBadge(c.conf.label) + '<div class="cell-sub">' + c.conf.score + '/3</div></td>' +
           '<td>' + App.prioBadge(c.priority) + '</td>' +
-          '<td>' + App.sugStateBadge(c.state) + (c.photo ? '<div class="cell-sub mono">' + esc(c.photo.at.slice(11)) + '</div>' : '') + '</td>' +
+          '<td>' + App.sugStateBadge(c.state) + (c.locked && c.lockDoc ? '<div class="cell-sub mono">' + esc(c.lockDoc) + (c.lockState ? ' · ' + esc(c.lockState.toLowerCase()) : '') + '</div>' : '') + (c.photo ? '<div class="cell-sub mono">' + esc(c.photo.at.slice(11)) + '</div>' : '') + '</td>' +
           '<td class="act"><div class="row-actions">' + acciones(c) + '</div></td></tr>';
       }).join('') || '<tr><td colspan="11" class="muted">Ninguna línea coincide con el filtro.</td></tr>') +
       '</tbody></table></div>' +
-      '<p class="section-note">Cero conserva el motivo: cubierto → No comprar; MOQ/lote/techo/exceso → Posponer; sin referencia para historial insuficiente → Política pendiente con solicitud/cotización manual. El stock ya es vendible; no se restan reservas de nuevo. La transferencia solicitada no suma hasta aprobarse.</p>';
+      '<p class="section-note">Cero conserva el motivo: cubierto → No comprar; MOQ/lote/techo/exceso/exceso proyectado → Posponer; sin referencia para historial insuficiente → Política pendiente con solicitud/cotización manual. El stock ya es vendible; no se restan reservas de nuevo. En camino cuentan las órdenes aprobadas y las pendientes de aprobación más las solicitudes aprobadas; los borradores no. La transferencia solicitada no suma hasta aprobarse.</p>';
   }
 
   /* ---------------- pestaña: solicitudes ---------------- */
@@ -5639,7 +6171,7 @@ window.DATA = {
           '<td class="right">' + ((s.state === 'Enviada' || s.state === 'En cotización') ? '<button class="btn btn-outline btn-sm" onclick="App.openSolicitud(\'' + s.id + '\')">Aprobar · simulación</button>' : '') + '<button class="btn btn-ghost btn-sm" onclick="App.openSolicitud(\'' + s.id + '\')">Ver</button></td></tr>';
       }).join('') || '<tr><td colspan="9" class="muted">Sin solicitudes abiertas.</td></tr>') +
       '</tbody></table></div></div>' +
-      '<p class="section-note">Una solicitud no crea tránsito ni compromiso: solo reserva la necesidad mientras se consigue precio o aprobación. Al convertirse en orden aprobada empieza a contar.</p>';
+      '<p class="section-note">Una solicitud en cotización o enviada no crea tránsito: solo reserva la necesidad. Al aprobarse ya cuenta como «en proceso» en la sugerencia, aunque todavía no exista orden; el compromiso real llega con la orden aprobada.</p>';
   }
 
   /* ---------------- pestaña: capital inmovilizado ---------------- */
@@ -5673,6 +6205,23 @@ window.DATA = {
           '<td class="right"><button class="btn btn-ghost btn-sm" onclick="App.openSuggestion(\'' + c.sku + '\')">Ver cálculo</button></td></tr>';
       }).join('') || '<tr><td colspan="8" class="muted">Sin stock.</td></tr>') +
       '</tbody></table></div></div>' +
+      (function () {
+        const held = App.retainedStock();
+        if (!held.length) return '';
+        return '<div class="card"><div class="card-head" style="padding:16px 18px 0"><div class="card-title">Mercancía retenida</div><div class="spacer"></div><span class="card-sub">Existe y vale, no es stock vendible</span></div>' +
+          '<div class="table-wrap" style="border:none;border-top:1px solid var(--border);border-radius:0 0 8px 8px"><table class="data"><thead><tr><th>Producto</th><th class="right">Retenidas</th><th class="right">Valor</th><th>Motivo</th><th>Estimación de resolución</th><th>Orden</th></tr></thead><tbody>' +
+          held.map(function (x) {
+            const uncertain = App.retentionEtaUncertain(x.ret);
+            return '<tr><td class="prod-cell"><div class="cell-main">' + esc(x.name) + '</div><div class="cell-sub mono">' + esc(x.sku.sku) + '</div></td>' +
+              '<td class="right"><b>' + n0(x.qty) + '</b></td>' +
+              '<td class="right">' + App.money(x.value, x.currency) + '<div class="cell-sub">' + App.money(App.toCup(x.value, x.currency, App.rateOf(x.order))) + ' CUP</div></td>' +
+              '<td class="small">' + esc(App.retentionLabels[x.ret.reason] || x.ret.reason) + '<div class="cell-sub">' + esc(x.ret.detail || '') + '</div></td>' +
+              '<td class="small">' + App.fmtDate(x.ret.etaAt) + (uncertain ? '<div class="cell-sub"><b>ETA incierta</b></div>' : '') + '</td>' +
+              '<td class="small mono"><button class="btn btn-ghost btn-sm" onclick="App.nav(\'#/ordenes/' + x.order.id + '\')">' + x.order.id + '</button></td></tr>';
+          }).join('') +
+          '</tbody></table></div>' +
+          '<p class="section-note" style="padding:0 18px 14px">No están en el stock vendible ni en el valor del stock de arriba, pero son existente de la empresa: su costo puesto queda en la orden y el gasto de la retención se imputa solo a esa línea. Aquí el capital quieto es riesgo documental, no sobrecompra.</p></div>';
+      })() +
       '<p class="section-note">El capital inmovilizado se mide con la venta visible, no con la compra: un producto con stock alto y cobertura de 200 días es dinero quieto. La sugerencia de ese SKU es cero y el problema es de exposición, no de reposición.</p>';
   }
 
@@ -5731,7 +6280,6 @@ window.DATA = {
       '</div></div>';
   }
 })();
-
 </script>
 <script>
 /* Pantallas: Órdenes (lista y detalle). */
@@ -5844,7 +6392,10 @@ window.DATA = {
     const estimate = App.costEstimate(o);
     const total = estimate.definitive;
     const difference = o.cost ? o.cost.adjustmentStock + o.cost.adjustmentPeriod : total - provisional;
-    const remaining = App.orderRemainingUnits(o);
+    const remaining = App.orderOutstandingUnits(o);
+    const held = App.retentionsOf(o.id).filter(function (x) { return x.state === 'retenida'; });
+    const heldUnits = held.reduce(function (a, x) { return a + Number(x.qty); }, 0);
+    const heldExpense = held.reduce(function (a, x) { return a + Number(x.expense || 0); }, 0);
     const overdue = o.anticipo && !o.receivedAt && o.anticipo.committedAt && o.anticipo.committedAt < D.TODAY;
     const apDays = o.anticipo ? Math.max(0, App.daysBetween(o.anticipo.paidAt, D.TODAY)) : 0;
     const isOpen = ['borrador', 'solicitada', 'aprobada', 'enviada', 'confirmada', 'transito', 'recibida_parcial', 'recibida_total'].indexOf(o.state) >= 0;
@@ -5857,18 +6408,23 @@ window.DATA = {
     if (o.state === 'solicitada') banner = '<div class="alert alert-warn" style="margin-bottom:16px">' + icon('userCheck') + '<div><b>Espera aprobación.</b> ' + App.money(App.orderTotalCup(o)) + ' CUP equivalente' + (App.orderTotalCup(o) > D.user.approvalLimit ? ' supera' : ' está dentro de') + ' el umbral de ' + App.money(D.user.approvalLimit) + ' CUP. Quien pide no aprueba.</div></div>';
     else if (o.state === 'rechazada') banner = '<div class="alert alert-danger" style="margin-bottom:16px">' + icon('x') + '<div><b>Orden rechazada.</b> ' + esc(o.rejectionReason || 'Sin motivo registrado') + '</div></div>';
     else if (overdue) banner = '<div class="alert alert-danger" style="margin-bottom:16px">' + icon('clock') + '<div><b>Anticipo vencido:</b> ' + App.money(o.anticipo.amount, o.anticipo.currency) + ' adelantados hace ' + apDays + ' días y la entrega estaba comprometida para el ' + App.fmtDate(o.anticipo.committedAt) + '. No adelantar más dinero sin evidencia de embarque.</div></div>';
+    else if (heldUnits) banner = '<div class="alert alert-warn" style="margin-bottom:16px">' + icon('alert') + '<div><b>Mercancía retenida: ' + App.num(heldUnits, 0) + ' unidades</b> (' + held.map(function (x) { return esc(x.sku); }).join(', ') + '). Es saldo «Retenido», no faltante: existe y vale, pero no es stock vendible. La ruta del contenedor sigue su hito y el expediente no se cierra hasta liberar, devolver o decomisar. Gasto de la retención: ' + App.money(heldExpense, o.currency) + ', imputado solo a esa línea.</div></div>';
     else if (o.state === 'recibida_parcial') banner = '<div class="alert alert-warn" style="margin-bottom:16px">' + icon('truck') + '<div><b>Recepción incompleta.</b> Faltan ' + App.num(remaining, 0) + ' unidades. El costo no se cierra hasta completar o rechazar el resto.</div></div>';
     else if (o.state === 'recibida_total') banner = '<div class="alert alert-info" style="margin-bottom:16px">' + icon('calculator') + '<div><b>Costo provisional.</b> El inventario está valorado con ' + App.money(provisional, o.currency) + '. Incluye los gastos estimados al recibir; falta confirmar los reales y cerrar el expediente.</div></div>';
     else if (o.state === 'cerrada') banner = '<div class="alert alert-success" style="margin-bottom:16px">' + icon('checkCircle') + '<div><b>Costo cerrado.</b> Provisional ' + App.money(o.cost.provisional, o.currency) + ' → definitivo ' + App.money(o.cost.total, o.currency) + '. Diferencia de ' + App.money(o.cost.adjustmentStock + o.cost.adjustmentPeriod, o.currency) + ' registrada como ' + (o.cost.adjustmentPeriod ? 'ajuste del período' : 'ajuste al stock restante') + '.</div></div>';
 
     const lines = o.lines.map(function (l) {
       const sku = App.sku(l.sku);
-      const pending = Math.max(0, Number(l.qty) - Number(l.received) - Number(l.rejected || 0));
+      const pending = App.lineCountable(o, l);
+      const heldLine = App.retainedUnitsOf(o.id, l.sku);
+      const lineState = App.lineRetentionState(o, l);
       const def = o.cost && o.cost.definitiveUnit ? o.cost.definitiveUnit[l.sku] : null;
-      return '<tr><td><div class="cell-main">' + esc(sku ? sku.name : l.sku) + '</div><div class="cell-sub mono">' + esc(l.sku) + (l.origin ? ' · ' + esc(l.origin) : '') + '</div></td>' +
+      return '<tr><td><div class="cell-main">' + esc(sku ? sku.name : l.sku) + '</div><div class="cell-sub mono">' + esc(l.sku) + (l.origin ? ' · ' + esc(l.origin) : '') + '</div>' +
+        (lineState === 'normal' ? '' : '<div style="margin-top:4px">' + App.lineRetentionBadge(o, l) + '</div>') + '</td>' +
         '<td class="right">' + App.num(l.qty, 0) + '</td>' +
         '<td class="right">' + App.num(l.received, 0) + (l.rejected ? '<div class="cell-sub">' + App.num(l.rejected, 0) + ' rechazadas</div>' : '') + '</td>' +
         '<td class="right">' + (pending ? '<b>' + App.num(pending, 0) + '</b>' : '—') + '</td>' +
+        '<td class="right">' + (heldLine ? App.num(heldLine, 0) : '—') + '</td>' +
         '<td class="right">' + App.money(l.unitCost, o.currency) + '</td>' +
         '<td class="right">' + (def != null ? '<b>' + App.money(def, o.currency) + '</b>' : '<span class="muted">—</span>') + '</td>' +
         '<td class="right">' + App.money(Number(l.qty) * Number(l.unitCost), o.currency) + '</td></tr>';
@@ -5904,11 +6460,12 @@ window.DATA = {
       App.help([
         { h: 'Pedido', d: 'Cantidad solicitada en la línea, en unidades del producto. No cambia después de enviar la orden.', f: 'cantidad de la línea' },
         { h: 'Recibido', d: 'Unidades que entraron físicamente al almacén y quedaron contadas en la recepción.', f: 'conteo firmado en la recepción' },
-        { h: 'Pendiente', d: 'Lo que falta por llegar. Antes del cierre debe clasificarse: solo el faltante normal se absorbe; el anormal o dañado queda como pérdida del período.', f: 'pedido − recibido − rechazado' },
+        { h: 'Pendiente', d: 'Lo que falta por llegar y se puede contar. Antes del cierre debe clasificarse: solo el faltante normal se absorbe; el anormal o dañado queda como pérdida del período.', f: 'pedido − recibido − rechazado − retenido' },
+        { h: 'Retenido', d: 'Cantidad de la línea bloqueada por un permiso, certificado o documentación. No es faltante ni «no llegó»: existe y tiene costo, pero no es stock vendible. Su gasto adicional se imputa solo a esa línea.', f: 'Σ retenciones abiertas de la línea' },
         { h: 'Costo unitario', d: 'Precio de factura por unidad. Es la base del costo provisional al recibir.', f: 'precio de factura o proforma' },
         { h: 'Costo definitivo', d: 'Factura más gastos de adquisición no incluidos, menos costo proporcional de pérdida anormal. Financiero se registra aparte en el período, nunca inventario ni CIF.', f: 'valor inventario buenas ÷ unidades buenas (sin redondeo previo para precio mínimo)' },
         { h: 'Subtotal', d: 'Precio unitario por cantidad pedida en esa línea.', f: 'costo unitario × pedido' },
-        { h: 'Total puesto en almacén', d: 'Todo lo que cuesta la compra hasta dejarla en el almacén: mercancía más gastos de compra.', f: 'subtotal pedido + gastos de compra' },
+        { h: 'Total puesto en almacén', d: 'Todo lo que cuesta la compra hasta dejarla en el almacén: mercancía más gastos de compra y, en su caso, el gasto de retención de la línea afectada.', f: 'subtotal pedido + gastos de compra + retención de la línea' },
         { h: 'Valor recibido (provisional)', d: 'Valor de las unidades que ya están en almacén, con los gastos estimados. Es con lo que el inventario se vende mientras no se cierre.', f: 'Σ costo unitario × recibido + gastos imputados' },
         { h: 'Diferencia por cerrar', d: 'Lo que cambiará el costo cuando se cierre: gastos reales menos estimados, más el faltante absorbido. Ajusta stock o período, no reescribe ventas.', f: 'total puesto en almacén − valor recibido provisional' },
         { h: 'Avance de anticipo', d: 'Anticipo pagado sobre el total de la orden. Con el 100% pagado y sin embarque, la orden queda en riesgo.', f: 'anticipo pagado ÷ total de la orden' }
@@ -5920,8 +6477,10 @@ window.DATA = {
       '<div class="card"><div class="card-head" style="padding:16px 18px 0"><div class="card-title">Líneas de la orden</div><div class="spacer"></div>' +
       '<span class="card-sub">' + App.num(App.orderReceivedUnits(o), 0) + ' de ' + App.num(App.orderOrderedUnits(o), 0) + ' unidades recibidas</span></div>' +
       '<div class="table-wrap" style="border:none;border-top:1px solid var(--border);border-radius:0 0 8px 8px"><table class="data"><thead><tr>' +
-      '<th>Producto</th><th class="right">Pedido</th><th class="right">Recibido</th><th class="right">Pendiente</th><th class="right">Costo unitario</th><th class="right">Costo definitivo</th><th class="right">Subtotal</th>' +
+      '<th>Producto</th><th class="right">Pedido</th><th class="right">Recibido</th><th class="right">Pendiente</th><th class="right">Retenido</th><th class="right">Costo unitario</th><th class="right">Costo definitivo</th><th class="right">Subtotal</th>' +
       '</tr></thead><tbody>' + lines + '</tbody></table></div></div>' +
+      App.retentionCard(o) +
+      (!App.retentionsOf(o.id).length && isOpen ? '<div class="card card-pad"><div class="card-title">Mercancía retenida</div><p class="section-note" style="margin:6px 0 10px">Sin retenciones en esta orden. Si una línea queda bloqueada por permiso, certificado o documentación, se registra aquí: no cambia el hito del contenedor y no se cuenta como faltante.</p><button class="btn btn-outline btn-sm" onclick="App.openRetention(\'' + o.id + '\')">' + icon('alert') + 'Registrar retención</button></div>' : '') +
 
       '<div class="card card-pad"><div class="card-head"><div class="card-title">' + (o.cost ? 'Costo conciliado' : 'Costo de la compra') + '</div><div class="spacer"></div>' +
       '<span class="badge ' + (o.cost ? 'badge-success' : 'badge-info') + '">' + (o.cost ? 'Definitivo' : 'Provisional') + '</span></div>' +
@@ -5935,7 +6494,8 @@ window.DATA = {
       '<div><div class="kv"><span>Valor recibido</span><span>' + App.money(provisional, o.currency) + '</span></div>' +
       '<div class="kv"><span>Diferencia por cerrar</span><span>' + (receivedUnits > 0 || o.cost ? App.money(difference, o.currency) : 'Se calcula al recibir') + '</span></div>' +
       '<div class="kv"><span>Tasa aplicada</span><span>' + (o.currency === 'USD' ? App.rateOf(o) + ' CUP/USD · congelada' : '—') + '</span></div>' +
-      '<div class="kv"><span>Bases de reparto</span><span>' + esc(App.expenseBasisSummary(o, App.expenseKeys)) + '</span></div></div>' +
+      '<div class="kv"><span>Bases de reparto</span><span>' + esc(App.expenseBasisSummary(o, App.expenseKeys)) + '</span></div>' +
+      (heldExpense ? '<div class="kv"><span>Gasto de retención · solo su línea</span><span>' + App.money(heldExpense, o.currency) + '</span></div>' : '') + '</div>' +
       '</div>' +
       '<div class="row-wrap" style="margin-top:12px">' +
       (o.state === 'recibida_total' ? '<button class="btn btn-primary" onclick="App.openClose(\'' + o.id + '\')">' + icon('calculator') + 'Cerrar costo</button>' : '') +
@@ -5987,7 +6547,6 @@ window.DATA = {
       '</div></div>';
   };
 })();
-
 </script>
 <script>
 /* Pantalla: costo puesto en almacén, conciliación y cierre. */
@@ -6097,7 +6656,6 @@ window.DATA = {
       '<p class="section-note" style="padding:0 18px 14px">El nivel de servicio y el capital inmovilizado se miran juntos. Optimizar uno solo llena el almacén de lo que no se vende y lo vacía de lo que sí.</p></div>';
   };
 })();
-
 </script>
 <script>
 /* Pantalla: compras en curso (entrada única de extremo a extremo, DDF §6.7).
@@ -6199,7 +6757,6 @@ window.DATA = {
     return list.reduce(function (a, o) { return a + App.orderOrderedUnits(o); }, 0);
   }
 })();
-
 </script>
 <script>
 /* Pantallas: contenedores (P-04) — plan de carga, capacidad, gastos y reparto. */
@@ -6226,7 +6783,7 @@ window.DATA = {
 
   App.screens.contenedores = function () {
     const list = D.containers.slice().sort(function (a, b) {
-      const order = { transito: 0, en_aduana: 1, en_carga: 2, planificado: 3, en_almacen: 4, cerrado: 5 };
+      const order = { transito: 0, listo_extraer: 1, en_carga: 2, planificado: 3, en_almacen: 4, cerrado: 5 };
       return (order[a.state] ?? 9) - (order[b.state] ?? 9);
     });
     const open = list.filter(function (c) { return c.state !== 'cerrado'; });
@@ -6246,7 +6803,7 @@ window.DATA = {
         { h: 'Gastos de importación', d: 'Flete, seguro, arancel, agente por volumen y transporte terrestre por peso son conceptos separados, si no están incluidos en factura. CIF/DDP exige evidencia declarada, no inferida por nombre.', f: 'factura + gastos no incluidos; nunca restar importes ya incluidos de la factura' },
         { h: 'Base de reparto', d: 'Cada concepto conserva su base: flete W/M solo en el ejemplo marítimo (1 m³ = 1 000 kg); transporte terrestre por peso, distinto del agente por volumen; seguro por valor factura/FOB si aplica.', f: 'W/M por línea = máx(peso kg / 1 000, volumen m³); reparto conserva centavos por concepto' },
         { h: 'Costo puesto provisional', d: 'Valor de la línea más su parte de gastos, dividido por sus unidades. Es el costo con el que se valora el inventario hasta cerrar.', f: 'costo puesto = (valor + gasto asignado) ÷ unidades' },
-        { h: 'Hitos', d: 'Producción, listo para embarque, tránsito, puerto, aduana y almacén. El hito dice dónde va la carga; no sustituye la recepción contada.', f: '6 hitos · la llegada a almacén habilita el conteo' }
+        { h: 'Hitos', d: 'Producción, listo para embarque, tránsito, puerto, listo para extraer y almacén. «Listo para extraer» significa mercancía liberada y retirable en puerto. El hito dice dónde va la carga; no sustituye la recepción contada.', f: '6 hitos · la llegada a almacén habilita el conteo' }
       ], 'El contenedor no es un costo aparte: es el vehículo para repartir gastos entre compras. Cada orden conserva su propio expediente de cierre.') +
 
       '<div class="grid grid-4" style="margin-bottom:18px">' +
@@ -6266,6 +6823,7 @@ window.DATA = {
         const u = App.containerUsage(c);
         const act = App.containerAction(c);
         const cur = curOf(c);
+        const heldC = (D.retentions || []).filter(function (x) { return x.containerId === c.id && x.state === 'retenida'; });
         return '<tr data-search="' + esc(c.id + ' ' + c.route + ' ' + c.forwarder) + '">' +
           '<td onclick="App.nav(\'#/contenedores/' + c.id + '\')" style="cursor:pointer"><div class="cell-main mono">' + c.id + '</div><div class="cell-sub">' + esc(c.type) + ' · ' + esc(c.incoterm) + '</div></td>' +
           '<td><div class="cell-main">' + esc(c.route) + '</div><div class="cell-sub">' + esc(c.forwarder) + '</div></td>' +
@@ -6274,7 +6832,7 @@ window.DATA = {
           '<div class="cell-sub">peso ' + App.pct(u.pctWeight, 0) + '</div></td>' +
           '<td>' + c.orderIds.length + '<div class="cell-sub mono">' + esc(c.orderIds.join(', ')) + '</div></td>' +
           '<td class="right">' + (App.containerExpenses(c) ? App.money(App.containerExpenses(c), cur) : '<span class="muted small">Sin cargar</span>') + '</td>' +
-          '<td>' + App.fmtDate(c.etaAt) + '</td>' +
+          '<td>' + App.fmtDate(c.etaAt) + (heldC.length ? '<div class="cell-sub"><span class="badge badge-warning">' + App.num(heldC.reduce(function (a, x) { return a + Number(x.qty); }, 0), 0) + ' u retenidas</span></div>' : '') + '</td>' +
           '<td class="right">' + (act ? '<button class="btn btn-primary btn-sm" onclick="' + act.onclick + '">' + icon(act.icon) + act.label + '</button>' : '<span class="small muted">Cerrado</span>') + '</td></tr>';
       }).join('') || '<tr><td colspan="8" class="muted">Sin contenedores.</td></tr>') +
       '</tbody></table></div>' +
@@ -6294,6 +6852,8 @@ window.DATA = {
     const wmTotal = App.containerExpenseRows(c).reduce(function (sum, r) { return sum + r.wm; }, 0);
     const overdue = orders.filter(function (o) { return o.anticipo && !o.receivedAt && o.anticipo.committedAt < D.TODAY; });
     const pendingOrders = orders.filter(function (o) { return ['borrador', 'solicitada', 'rechazada', 'cancelada'].indexOf(o.state) >= 0; });
+    const held = (D.retentions || []).filter(function (x) { return orders.some(function (o) { return o.id === x.orderId; }) && x.state === 'retenida'; });
+    const heldUnits = held.reduce(function (a, x) { return a + Number(x.qty); }, 0);
 
     const milestones = (c.milestones || []).map(function (m, i) {
       const done = !!m.at;
@@ -6315,6 +6875,8 @@ window.DATA = {
         (pendingOrders.length ? 'La orden ' + pendingOrders[0].id + ' no está aprobada. ' : '') +
         (overdue.length ? 'El anticipo de ' + overdue[0].id + ' está vencido: no avances sin evidencia de embarque.' : '') +
         ' ' + esc(c.note) + '</div></div>' : '') +
+
+      (held.length ? '<div class="alert alert-warn" style="margin-bottom:16px">' + icon('alert') + '<div><b>' + App.num(heldUnits, 0) + ' unidades retenidas</b> en ' + held.map(function (x) { return x.orderId + ' · ' + esc(x.sku); }).join(', ') + '. La retención es un marcador de la línea: no cambia el hito del contenedor y no se cuenta como faltante. El contenedor no se cierra hasta resolver cada retención. <button class="btn btn-ghost btn-sm" onclick="App.nav(\'#/ordenes/' + held[0].orderId + '\')">Ver la orden</button></div></div>' : '') +
 
       '<div class="grid grid-4" style="margin-bottom:18px">' +
       '<div class="kpi"><div class="k-label">Volumen usado</div><div class="k-value">' + App.pct(u.pctVolume, 0) + '</div><div class="k-sub">' + App.num(u.volume, 2) + ' de ' + App.num(c.capacity.volume, 2) + ' m³</div></div>' +
@@ -6369,7 +6931,6 @@ window.DATA = {
       '</div></div>';
   };
 })();
-
 </script>
 <script>
 /* Pantallas: recepciones (P-05) — propuesta, conteo, diferencias y cierre. */
@@ -6515,17 +7076,19 @@ window.DATA = {
 
       '<div class="detail-grid"><div class="stack">' +
       '<div class="card"><div class="card-head" style="padding:16px 18px 0"><div class="card-title">Líneas contadas</div><div class="spacer"></div><span class="card-sub">' + lines.length + ' líneas</span></div>' +
-      '<div class="table-wrap" style="border:none;border-top:1px solid var(--border);border-radius:0 0 8px 8px"><table class="data"><thead><tr><th>Producto</th><th class="right">Pedido</th><th class="right">Recibido</th><th class="right">Pendiente</th><th class="right">Dañado</th><th>Diferencia</th><th class="right">Costo unitario</th></tr></thead><tbody>' +
+      '<div class="table-wrap" style="border:none;border-top:1px solid var(--border);border-radius:0 0 8px 8px"><table class="data"><thead><tr><th>Producto</th><th class="right">Pedido</th><th class="right">Recibido</th><th class="right">Pendiente</th><th class="right">Retenido</th><th class="right">Dañado</th><th>Diferencia</th><th class="right">Costo unitario</th></tr></thead><tbody>' +
       (lines.map(function (x) {
         return '<tr><td class="prod-cell"><div class="cell-main">' + esc(x.sku.name) + '</div><div class="cell-sub mono">' + esc(x.sku.sku) + '</div></td>' +
           '<td class="right">' + App.num(x.ordered, 0) + '</td>' +
           '<td class="right"><b>' + App.num(x.received, 0) + '</b></td>' +
           '<td class="right">' + App.num(x.pending, 0) + '</td>' +
+          '<td class="right">' + (x.retained ? '<span class="badge badge-warning">' + App.num(x.retained, 0) + ' retenidas</span>' : '<span class="muted small">—</span>') + '</td>' +
           '<td class="right">' + App.num(x.damaged, 0) + '</td>' +
           '<td>' + (x.difference ? '<span class="badge ' + (x.difference === 'faltante_normal' ? 'badge-info' : 'badge-danger') + '">' + App.diffLabel(x.difference) + '</span>' : '<span class="muted small">—</span>') + '</td>' +
           '<td class="right">' + App.money(x.unitCost, x.currency) + '</td></tr>';
-      }).join('') || '<tr><td colspan="7" class="muted">Sin líneas.</td></tr>') +
-      '</tbody></table></div></div>' +
+      }).join('') || '<tr><td colspan="8" class="muted">Sin líneas.</td></tr>') +
+      '</tbody></table></div>' +
+      (lines.some(function (x) { return x.retained > 0; }) ? '<p class="section-note" style="padding:0 18px 14px">Lo retenido es saldo «Retenido», no faltante ni «no llegó»: no entra en el conteo y la orden queda en recepción parcial hasta resolverlo.</p>' : '') +
 
       '<div class="card card-pad"><div class="card-title">Historial de la recepción</div>' +
       '<div class="timeline" style="margin-top:12px">' + (timeline(r.events) || '<p class="muted small">Sin eventos.</p>') + '</div></div>' +
@@ -6563,7 +7126,6 @@ window.DATA = {
       '</div></div>';
   };
 })();
-
 </script>
 <script>
 /* Pantallas: cuenta del proveedor (P-03) — deuda, anticipos, pagos, notas y conciliación. */
@@ -6735,7 +7297,6 @@ window.DATA = {
       '</div></div>';
   };
 })();
-
 </script>
 <script>
 /* Pantalla: cierre y devoluciones (P-06 cierre + P-08) — pendientes, notas de crédito y eventos. */
@@ -6883,7 +7444,6 @@ window.DATA = {
       '</div>';
   };
 })();
-
 </script>
 <script>
 /* Pantalla: configuración (DDF §3 y §7) — umbrales, roles, permisos e integraciones. */
@@ -6982,7 +7542,6 @@ window.DATA = {
       '<p class="section-note" style="padding:0 18px 16px">La implementación deberá validar permisos e identidad en el backend de cada acción. Esta matriz es ilustrativa; los botones de la demo no otorgan permisos reales ni prueban seguridad.</p></div>';
   };
 })();
-
 </script>
 </body>
 </html>
